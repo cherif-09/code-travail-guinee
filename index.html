@@ -424,7 +424,7 @@ mark{background:var(--mark);color:var(--mark-ink);border-radius:3px;padding:0 2p
       </div>
     </div>
     <div class="content"><div class="inner" id="results"></div>
-      <footer class="sitefoot"><span id="footcopy">© 2026 CHERIF</span></footer>
+      <footer class="sitefoot"><span id="footcopy">© 2026 CHERIF.</span> Explications, conseils RH, lexique et conception. <span class="footsep">·</span> Textes officiels reproduits à titre documentaire.</footer>
     </div>
   </div>
 </div>
@@ -1443,7 +1443,7 @@ function route(){
 window.addEventListener('hashchange', ()=>{ if(A.length && !location.hash.startsWith('#art-')) route(); });
 initTheme();
 initFilter();
-(function(){ const f=document.getElementById('footcopy'); if(f) f.textContent='© '+new Date().getFullYear()+' CHERIF'; })();
+(function(){ const f=document.getElementById('footcopy'); if(f) f.textContent='© '+new Date().getFullYear()+' CHERIF.'; })();
 results.innerHTML='<div style="padding:70px 20px;text-align:center;color:var(--ink-soft)">Chargement des textes…</div>';
 Promise.all([
   fetch('articles.json').then(r=>r.json()),
