@@ -114,7 +114,7 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);f
 #q::placeholder{color:var(--ink-soft)}
 .clearbtn{position:absolute;right:42px;border:0;background:var(--surface-2);color:var(--ink-soft);width:26px;height:26px;border-radius:50%;cursor:pointer;font-size:15px;line-height:1;display:none}
 .clearbtn:hover{color:var(--ink)}
-.micbtn{position:absolute;right:10px;border:0;background:transparent;color:var(--ink-soft);width:28px;height:28px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.micbtn{position:absolute;right:8px;border:0;background:transparent;color:var(--ink-soft);width:32px;height:32px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .micbtn svg{width:18px;height:18px}
 .micbtn:hover{color:var(--accent)}
 .micbtn.on{color:#fff;background:#d9342b;animation:micpulse 1.1s infinite}
@@ -479,7 +479,7 @@ mark{background:var(--mark);color:var(--mark-ink);border-radius:3px;padding:0 2p
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
           <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Rechercher un article (ex. 172.6) ou un mot-clé (ex. licenciement)…">
           <button class="clearbtn" id="clear" aria-label="Effacer">✕</button>
-          <button class="micbtn" id="micbtn" aria-label="Recherche vocale" title="Recherche vocale"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><line x1="12" y1="18" x2="12" y2="21"/><line x1="8" y1="21" x2="16" y2="21"/></svg></button>
+          <button type="button" class="micbtn" id="micbtn" aria-label="Recherche vocale" title="Recherche vocale"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><line x1="12" y1="18" x2="12" y2="21"/><line x1="8" y1="21" x2="16" y2="21"/></svg></button>
         </div>
         <div class="fsctrl" id="fsctrl" role="group" aria-label="Taille du texte"><button id="fsdown" aria-label="Réduire le texte">A−</button><button id="fsup" aria-label="Agrandir le texte">A+</button></div>
         <button class="themebtn" id="themebtn" aria-label="Thème">◐</button>
@@ -1790,24 +1790,31 @@ function initVoice(){
   const mic = document.getElementById('micbtn');
   if(!mic) return;
   if(!SR){ mic.style.display='none'; return; }  /* navigateur sans dictée → on masque */
-  let rec=null, listening=false;
-  mic.onclick=()=>{
-    if(listening){ try{ rec && rec.stop(); }catch(e){} return; }
+  /* Empêche le champ de recherche de prendre le focus (→ clavier) au toucher du micro */
+  mic.addEventListener('pointerdown', e=>e.preventDefault());
+  mic.addEventListener('mousedown', e=>e.preventDefault());
+  let rec=null, listening=false, got=false, manual=false;
+  mic.onclick=(ev)=>{
+    if(ev) ev.preventDefault();
+    if(listening){ manual=true; try{ rec && rec.stop(); }catch(e){} return; }
+    try{ qEl.blur(); }catch(e){}   /* ferme le clavier avant d'écouter */
     try{ rec=new SR(); }catch(e){ toast('Recherche vocale indisponible'); return; }
     rec.lang='fr-FR'; rec.interimResults=false; rec.maxAlternatives=1;
-    rec.onstart=()=>{ listening=true; mic.classList.add('on'); toast('Parlez maintenant…'); };
+    rec.onstart=()=>{ listening=true; got=false; manual=false; mic.classList.add('on'); toast('Parlez maintenant…'); };
     rec.onresult=(e)=>{
+      got=true;
       let t=''; try{ t=(e.results[0][0].transcript||'').trim(); }catch(_){}
       t=t.replace(/[.,;:!?]+$/,'').trim();
-      if(t){ qEl.value=t; doSearch(); }
+      if(t){ qEl.value=t; doSearch(); } else toast('Rien entendu, réessayez');
     };
     rec.onerror=(e)=>{ listening=false; mic.classList.remove('on');
       const er=e&&e.error;
       if(er==='not-allowed'||er==='service-not-allowed') toast('Micro non autorisé (vérifiez les permissions)');
       else if(er==='no-speech') toast('Rien entendu, réessayez');
-      else if(er==='network') toast('Dictée indisponible hors connexion');
+      else if(er==='network') toast('Dictée indisponible (vérifiez la connexion)');
+      else if(er==='audio-capture') toast('Micro introuvable');
     };
-    rec.onend=()=>{ listening=false; mic.classList.remove('on'); };
+    rec.onend=()=>{ listening=false; mic.classList.remove('on'); if(!got && !manual) toast('Rien entendu, réessayez'); };
     try{ rec.start(); }catch(e){ listening=false; mic.classList.remove('on'); }
   };
 }
