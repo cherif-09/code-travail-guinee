@@ -1402,7 +1402,10 @@ function doSearch(){
   const raw=qEl.value.trim();
   const clr=document.getElementById('clear'); clr.style.display=raw?'block':'none';
   if(!raw){ showHome(); return; }
-  location.hash='q='+encodeURIComponent(raw);
+  /* replaceState (et non location.hash=) : met à jour l'URL SANS déclencher
+     hashchange→route()→qEl.value=…, qui réécrivait le champ en retard et
+     faisait « sauter » des lettres en frappe rapide. */
+  history.replaceState(null,'','#q='+encodeURIComponent(raw));
   logQ(raw);
 
   const pool = SRC==='all' ? A : (SRC==='code'?CODE:CONV);
