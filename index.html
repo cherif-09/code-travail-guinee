@@ -1271,8 +1271,51 @@ function showFiche(ti){
     +`</div>`;
   results.innerHTML=html;
   document.getElementById('ficheback').onclick=()=>showFiches();
-  document.getElementById('ficheprint').onclick=()=>window.print();
+  document.getElementById('ficheprint').onclick=()=>doPrintFiche(ti);
   window.scrollTo(0,0);
+}
+/* Impression : PC = impression de la page ; mobile / appli installée = page
+   imprimable dédiée ouverte dans le navigateur (window.print() y fonctionne,
+   contrairement au mode « appli » sur iPhone). */
+function doPrintFiche(ti){
+  const coarse = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+  const ios = /iPad|iPhone|iPod/.test(navigator.userAgent||'') || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
+  if(coarse || ios) printFicheWindow(ti);
+  else { try{ window.print(); }catch(e){ printFicheWindow(ti); } }
+}
+function printFicheWindow(ti){
+  const T=THEMES[ti]; if(!T) return;
+  const arts=(T.refs||[]).map(id=>artByUid('code:'+id)).filter(Boolean);
+  const intro=(T.body||[]).map(p=>'<p>'+esc(p)+'</p>').join('');
+  const body=arts.map(ficheArt).join('');
+  const css='*{box-sizing:border-box}body{font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#1f2933;line-height:1.55;margin:0;padding:16px;max-width:820px}'
+   +'h1{font-family:Georgia,serif;font-size:23px;margin:6px 0 0;line-height:1.2}'
+   +'.fbrand{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#1f6a80;font-weight:700}'
+   +'.fichehead{border-bottom:3px solid #1f6a80;padding-bottom:10px;margin-bottom:16px}'
+   +'.fsummary p{margin:0 0 10px}'
+   +'.fsec{font-family:Georgia,serif;font-size:17px;color:#0b5132;border-bottom:1px solid #dce4e8;padding-bottom:5px;margin:22px 0 12px}'
+   +'.fart{border:1px solid #dce4e8;border-radius:10px;padding:12px 15px;margin:10px 0;break-inside:avoid;page-break-inside:avoid}'
+   +'.fart h3{font-family:monospace;font-size:13px;color:#1f6a80;margin:0 0 6px}'
+   +'.ftext p{margin:0 0 7px}'
+   +'.fexp{margin-top:8px;font-size:13px;background:#eef2f4;border-left:3px solid #1f6a80;padding:7px 11px;border-radius:7px}'
+   +'.frh{margin-top:7px;font-size:13px;background:#f5f3ee;border-left:3px solid #c98a00;padding:7px 11px;border-radius:7px}'
+   +'.fichefoot{margin-top:20px;border-top:1px solid #dce4e8;padding-top:10px;font-size:11px;color:#5a6b78}'
+   +'.term{border:none}.xref{color:#1f6a80;text-decoration:none}'
+   +'.pbar{position:sticky;top:0;background:#fff;padding:6px 0 12px}'
+   +'.pbar button{background:#1f6a80;color:#fff;border:0;border-radius:9px;padding:11px 18px;font-size:15px;font-weight:600;cursor:pointer;width:100%}'
+   +'.phint{font-size:12px;color:#5a6b78;margin:8px 2px 0}'
+   +'@media print{.pbar,.phint{display:none}@page{margin:14mm}}';
+  const html='<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(T.title||T.label)+'</title><style>'+css+'</style></head><body>'
+   +'<div class="pbar"><button onclick="window.print()">Imprimer / Enregistrer en PDF</button><div class="phint">Astuce : si rien ne s\'ouvre, utilisez le menu Partager du navigateur puis « Imprimer » ou « Enregistrer en PDF ».</div></div>'
+   +'<div class="fichehead"><div class="fbrand">Code du Travail Guinée · Fiche pratique</div><h1>'+esc(T.title||T.label)+'</h1></div>'
+   +'<div class="fsummary">'+intro+'</div>'
+   +(arts.length?('<h2 class="fsec">Articles de référence</h2>'+body):'')
+   +'<div class="fichefoot"><b>Source :</b> code-travail-guinee.vercel.app · © '+new Date().getFullYear()+' CHERIF. Aide pédagogique et documentaire ; ne remplace pas les textes officiels ni l\'avis d\'un juriste.</div>'
+   +'<scr'+'ipt>setTimeout(function(){try{window.focus();window.print();}catch(e){}},600);</scr'+'ipt>'
+   +'</body></html>';
+  const w=window.open('','_blank');
+  if(!w){ toast("Autorisez les fenêtres pop-up, ou utilisez le menu Partager du navigateur"); return; }
+  w.document.open(); w.document.write(html); w.document.close();
 }
 function findTheme(qn){
   return THEMES.find(t => t.match.some(m => qn.includes(norm(m))));
