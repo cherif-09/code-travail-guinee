@@ -292,6 +292,18 @@ mark{background:var(--mark);color:var(--mark-ink);border-radius:3px;padding:0 2p
 .cmpnote p{margin:0;font-size:14.5px;line-height:1.6;color:var(--ink)}
 .nav-cmp svg{color:var(--conv)}
 .nav-btn.active.nav-cmp svg{color:var(--accent-ink)}
+.nav-faq svg{color:#0b8457}
+.nav-btn.active.nav-faq svg{color:var(--accent-ink)}
+.faqcat{font-family:var(--serif);font-size:13px;font-weight:700;color:#0b5132;margin:22px 0 8px;padding-bottom:5px;border-bottom:1px solid var(--line)}
+.faqcat:first-child{margin-top:6px}
+.faqq{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:11px 14px;margin:7px 0;cursor:pointer;font-family:var(--sans);font-size:13.5px;color:var(--ink);transition:all .13s}
+.faqq:hover{border-color:var(--accent);background:var(--accent-tint)}
+.faqq span{flex:1}
+.faqq .chev{width:16px;height:16px;flex:none;color:var(--ink-soft)}
+.faqans{background:var(--exp-bg);border:1px solid var(--exp-line);border-left:3px solid var(--exp-accent);border-radius:10px;padding:12px 15px;margin:4px 0 16px}
+.faqans .cap{display:flex;align-items:center;gap:7px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--exp-accent);margin-bottom:5px}
+.faqans .cap svg{width:15px;height:15px}
+.faqans p{margin:0;font-family:var(--serif);font-size:15px;color:var(--ink)}
 
 /* ---- Lexicon terms in text + popover ---- */
 .term{border-bottom:1.5px dotted var(--exp-accent);cursor:help}
@@ -570,6 +582,12 @@ function buildNav(){
   cmp.onclick=()=>{ showCompare(0); closeMobile(); };
   nav.appendChild(cmp);
 
+  const faq=document.createElement('button');
+  faq.className='nav-btn nav-faq'; faq.id='nav-faq';
+  faq.innerHTML=`${iconFaq()}<span>Questions fréquentes</span>`;
+  faq.onclick=()=>{ showFaq(); closeMobile(); };
+  nav.appendChild(faq);
+
   const nt=document.createElement('div'); nt.className='navtitle'; nt.textContent='Code du travail'; nav.appendChild(nt);
   LIVRES.forEach(L=>{
     const arts = CODE.filter(a=>a.ln===L.ln);
@@ -597,6 +615,7 @@ function setActiveNav(key){
   else if(key==='lexique') el=document.getElementById('nav-lex');
   else if(key==='mine') el=document.getElementById('nav-mine');
   else if(key==='cmp') el=document.getElementById('nav-cmp');
+  else if(key==='faq') el=document.getElementById('nav-faq');
   else if(typeof key==='string' && key.startsWith('ct')) el=document.querySelector('.conv-btn[data-ct="'+key.slice(2)+'"]');
   else el=document.querySelector('.livre-btn[data-ln="'+key+'"]');
   if(el) el.classList.add('active');
@@ -873,6 +892,7 @@ function backLabel(){
   if(h.startsWith('q=')) return 'Retour à la recherche';
   if(h.startsWith('mine')) return 'Retour à mes articles';
   if(h.startsWith('cmp')) return 'Retour au comparateur';
+  if(h.startsWith('faq')) return 'Retour aux questions';
   return 'Retour';
 }
 
@@ -1040,6 +1060,129 @@ function showCompare(ti){
   results.innerHTML=html;
   wireBack();
   results.querySelectorAll('.cmptopics .tchip').forEach(b=>b.onclick=()=>showCompare(+b.dataset.i));
+  window.scrollTo(0,0);
+}
+/* ---------- Questions fréquentes (FAQ RH) ----------
+   Chaque question pointe vers un ou plusieurs articles RÉELS ; on affiche
+   l'article officiel + explication + conseil RH (pas de réponse inventée). */
+function iconFaq(){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.3 9.2a2.7 2.7 0 0 1 5.2 1c0 1.8-2.6 2.2-2.6 3.9"/><circle cx="12" cy="17.3" r=".6" fill="currentColor" stroke="none"/></svg>';}
+const FAQ=[
+ {cat:"Embauche & contrat", qs:[
+   {q:"Qu'est-ce qu'un contrat de travail ?", r:["code:121.1"]},
+   {q:"Quelle différence entre CDD et CDI ?", r:["code:121.2","code:121.3"]},
+   {q:"Un CDD peut durer combien de temps au maximum ?", r:["code:122.3"]},
+   {q:"Que se passe-t-il si je continue à travailler après la fin de mon CDD ?", r:["code:122.7"]},
+   {q:"Ai-je droit à une indemnité à la fin d'un CDD ?", r:["code:171.2"]},
+   {q:"La période d'essai doit-elle être écrite ?", r:["code:121.6"]},
+   {q:"À partir de quel âge peut-on être embauché ?", r:["code:121.4"]}
+ ]},
+ {cat:"Salaire & paie", qs:[
+   {q:"À quelle fréquence mon salaire doit-il être payé ?", r:["code:242.4"]},
+   {q:"Ai-je droit à un salaire minimum ?", r:["code:241.7"]},
+   {q:"Même salaire pour un même travail, hommes et femmes ?", r:["code:241.2"]},
+   {q:"Dois-je recevoir un bulletin de paie ?", r:["code:242.6"]},
+   {q:"Mon salaire peut-il être saisi ?", r:["code:243.2"]},
+   {q:"Dans quel délai réclamer un salaire impayé ?", r:["code:242.17"]}
+ ]},
+ {cat:"Temps de travail & congés", qs:[
+   {q:"Quelle est la durée légale du travail ?", r:["code:221.1"]},
+   {q:"Les heures supplémentaires sont-elles majorées ?", r:["code:221.6"]},
+   {q:"Qu'est-ce que le travail de nuit ?", r:["code:221.8"]},
+   {q:"Combien de jours de congés payés par an ?", r:["code:222.8"]},
+   {q:"Quand ai-je droit à mes congés ?", r:["code:222.12"]},
+   {q:"Suis-je payé pendant mes congés ?", r:["code:222.15"]}
+ ]},
+ {cat:"Licenciement & fin de contrat", qs:[
+   {q:"Peut-on me licencier sans motif ?", r:["code:172.6","code:172.5"]},
+   {q:"Mon employeur doit-il me convoquer avant de me licencier ?", r:["code:172.11","code:172.12"]},
+   {q:"Comment le licenciement doit-il m'être notifié ?", r:["code:172.13"]},
+   {q:"Et si la procédure de licenciement n'est pas respectée ?", r:["code:172.14"]},
+   {q:"Ai-je droit à une indemnité de licenciement ?", r:["code:172.30"]},
+   {q:"Qu'est-ce que le préavis et quand commence-t-il ?", r:["code:172.23","code:172.24"]},
+   {q:"Peut-on me dispenser d'effectuer le préavis ?", r:["code:172.26"]},
+   {q:"Ai-je un préavis en cas de faute grave ?", r:["code:172.29"]},
+   {q:"Comment démissionner correctement ?", r:["code:172.38","code:172.39"]},
+   {q:"Licenciement économique : quelles règles ?", r:["code:172.8","code:172.16"]}
+ ]},
+ {cat:"Discipline & sanctions", qs:[
+   {q:"Mon employeur peut-il me sanctionner comme il veut ?", r:["code:212.3","code:212.1"]},
+   {q:"Une sanction doit-elle être proportionnée à la faute ?", r:["code:212.4"]},
+   {q:"Le règlement intérieur est-il obligatoire ?", r:["code:211.1"]}
+ ]},
+ {cat:"Santé, sécurité & maladie", qs:[
+   {q:"Quelles sont les obligations de sécurité de l'employeur ?", r:["code:231.2"]},
+   {q:"Mon contrat est-il protégé après un accident du travail ?", r:["code:152.1","code:152.2"]},
+   {q:"Et en cas de maladie non professionnelle ?", r:["code:152.5"]}
+ ]},
+ {cat:"Maternité & famille", qs:[
+   {q:"Combien de temps dure le congé de maternité ?", r:["code:153.1"]},
+   {q:"Peut-on me licencier enceinte ou en congé de maternité ?", r:["code:153.5"]}
+ ]},
+ {cat:"Harcèlement & discrimination", qs:[
+   {q:"Qu'est-ce que le harcèlement moral au travail ?", r:["code:7"]},
+   {q:"Qu'est-ce que le harcèlement sexuel ?", r:["code:8"]},
+   {q:"La discrimination au travail est-elle interdite ?", r:["code:4"]},
+   {q:"Ai-je droit au respect de ma dignité ?", r:["code:5"]}
+ ]},
+ {cat:"Représentation & litiges", qs:[
+   {q:"Quand élit-on des délégués syndicaux ?", r:["code:330.1","code:331.2"]},
+   {q:"Où régler un litige avec mon employeur ?", r:["code:520.1","code:521.1"]},
+   {q:"Qu'est-ce que le chômage technique ?", r:["code:155.1"]},
+   {q:"Suis-je protégé pendant le chômage technique ?", r:["code:155.6"]}
+ ]},
+ {cat:"Secteur minier (Convention)", qs:[
+   {q:"Indemnité de licenciement dans les mines ?", r:["ccmc:66"]},
+   {q:"Durée du travail dans les mines ?", r:["ccmc:74"]},
+   {q:"Prime d'ancienneté dans les mines ?", r:["ccmc:77"]},
+   {q:"Préavis dans les mines ?", r:["ccmc:63"]}
+ ]}
+];
+function faqChev(){return '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 6 15 12 9 18"/></svg>';}
+function faqBodyHtml(fn){
+  let html=''; let total=0;
+  FAQ.forEach((c,ci)=>{
+    const qs=c.qs.map((item,qi)=>({item,qi})).filter(o=>!fn||norm(o.item.q).includes(fn));
+    if(!qs.length) return;
+    total+=qs.length;
+    html+=`<div class="faqcat">${esc(c.cat)}</div>`;
+    html+=qs.map(o=>`<button class="faqq" data-ci="${ci}" data-qi="${o.qi}"><span>${esc(o.item.q)}</span>${faqChev()}</button>`).join('');
+  });
+  if(!total) html=`<div class="lexnone">Aucune question ne correspond à « ${esc(fn)} ».</div>`;
+  return html;
+}
+function wireFaqQs(){
+  results.querySelectorAll('.faqq').forEach(b=>b.onclick=()=>showFaqAns(+b.dataset.ci,+b.dataset.qi));
+}
+function showFaq(filter){
+  location.hash = filter?('faqq='+encodeURIComponent(filter)):'faq';
+  setActiveNav('faq');
+  const nq=FAQ.reduce((n,c)=>n+c.qs.length,0);
+  results.innerHTML = backBar()
+    + `<div class="resmeta"><h2>Questions fréquentes</h2><span class="count">${nq} questions</span></div>`
+    + `<p class="lexintro">Des questions du quotidien, en langage simple. Touchez une question pour lire l'article officiel qui y répond — avec son explication claire et le conseil RH.</p>`
+    + `<div class="lexsearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg><input id="faqfilter" type="search" autocomplete="off" placeholder="Filtrer une question…" value="${esc(filter||'')}"></div>`
+    + `<div id="faqbody">${faqBodyHtml(norm(filter||''))}</div>`;
+  wireBack();
+  const fi=document.getElementById('faqfilter'); let ft=null;
+  fi.addEventListener('input',()=>{clearTimeout(ft);ft=setTimeout(()=>{ document.getElementById('faqbody').innerHTML=faqBodyHtml(norm(fi.value)); wireFaqQs(); },160);});
+  fi.focus();
+  wireFaqQs();
+  window.scrollTo(0,0);
+}
+function showFaqAns(ci,qi){
+  const c=FAQ[ci]; if(!c||!c.qs[qi]){ showFaq(); return; }
+  const item=c.qs[qi];
+  location.hash='faqa='+ci+'.'+qi;
+  setActiveNav('faq');
+  const arts=item.r.map(artByUid).filter(Boolean);
+  const codeArts=arts.filter(a=>a.src==='code'), convArts=arts.filter(a=>a.src==='ccmc');
+  let html=`<div class="viewhead"><button class="backbtn" id="faqback">${iconArrow()} Retour aux questions</button></div>`
+    + `<div class="faqans"><span class="cap">${iconFaq()} Question</span><p>${esc(item.q)}</p></div>`;
+  if(codeArts.length) html+=`<div class="srcblock-h code">${iconScale()} Code du travail <span class="c">${codeArts.length} article${codeArts.length>1?'s':''}</span></div>`+codeArts.map(a=>articleCard(a)).join('');
+  if(convArts.length) html+=`<div class="srcblock-h conv">${iconPick()} Convention des mines &amp; carrières <span class="c">${convArts.length} article${convArts.length>1?'s':''}</span></div>`+convArts.map(a=>articleCard(a)).join('');
+  if(!arts.length) html+=`<div class="lexnone">Article indisponible pour cette question.</div>`;
+  results.innerHTML=html;
+  const bb=document.getElementById('faqback'); if(bb) bb.onclick=()=>showFaq();
   window.scrollTo(0,0);
 }
 function findTheme(qn){
@@ -1436,6 +1579,9 @@ function route(){
   else if(h==='mine'){ showMine('fav'); }
   else if(h.startsWith('cmp=')){ showCompare(h.slice(4)); }
   else if(h==='cmp'){ showCompare(0); }
+  else if(h.startsWith('faqa=')){ const p=h.slice(5).split('.'); showFaqAns(+p[0],+p[1]); }
+  else if(h.startsWith('faqq=')){ showFaq(h.slice(5)); }
+  else if(h==='faq'){ showFaq(); }
   else if(h.startsWith('a=')){ showArticle(h.slice(2)); }
   else if(h.startsWith('art-')){ showHome(); }
   else showHome();
