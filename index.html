@@ -116,6 +116,13 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);f
 .clearbtn:hover{color:var(--ink)}
 .themebtn{flex:none;border:1.5px solid var(--line-strong);background:var(--surface);color:var(--ink-soft);width:44px;height:44px;border-radius:12px;cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center}
 .themebtn:hover{color:var(--accent);border-color:var(--accent)}
+.fsctrl{flex:none;display:flex;gap:4px}
+.fsctrl button{border:1.5px solid var(--line-strong);background:var(--surface);color:var(--ink-soft);height:44px;min-width:38px;border-radius:12px;cursor:pointer;font-family:var(--serif);font-weight:600;line-height:1;display:flex;align-items:center;justify-content:center}
+.fsctrl #fsdown{font-size:14px}
+.fsctrl #fsup{font-size:19px}
+.fsctrl button:hover{color:var(--accent);border-color:var(--accent)}
+.fsctrl button:disabled{opacity:.4;cursor:default;color:var(--ink-soft);border-color:var(--line-strong)}
+@media (max-width:860px){ .fsctrl button{min-width:34px} }
 .filterrow{max-width:900px;margin:11px auto 0;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .srcfilter{display:inline-flex;background:var(--surface-2);border:1px solid var(--line-strong);border-radius:10px;padding:3px;gap:2px}
 .srcfilter button{border:0;background:none;font-family:var(--sans);font-size:12.5px;font-weight:600;color:var(--ink-soft);padding:6px 13px;border-radius:8px;cursor:pointer;display:flex;align-items:center;gap:6px}
@@ -432,6 +439,17 @@ mark{background:var(--mark);color:var(--mark-ink);border-radius:3px;padding:0 2p
   a.xref,.term{color:inherit;border:none;text-decoration:none}
   html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+/* ---- Taille du texte de lecture (A−/A+), 3 paliers ; placé en fin de feuille pour gagner la cascade. Normal = ×1 (inchangé). ---- */
+:root[data-fs="1"]{--rfs:1.14}
+:root[data-fs="2"]{--rfs:1.3}
+.artbody{font-size:calc(16.5px*var(--rfs,1))}
+.arttitle{font-size:calc(17px*var(--rfs,1))}
+.panel p{font-size:calc(14px*var(--rfs,1))}
+.cmpnote p{font-size:calc(14.5px*var(--rfs,1))}
+.faqans p{font-size:calc(15px*var(--rfs,1))}
+.lead{font-size:calc(18px*var(--rfs,1))}
+.fart .fexp,.fart .frh{font-size:calc(13px*var(--rfs,1))}
+.fsummary p,.fart .ftext,.fart .ftext p{font-size:calc(1em*var(--rfs,1))}
 </style>
 </head>
 <body>
@@ -457,6 +475,7 @@ mark{background:var(--mark);color:var(--mark-ink);border-radius:3px;padding:0 2p
           <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Rechercher un article (ex. 172.6) ou un mot-clé (ex. licenciement)…">
           <button class="clearbtn" id="clear" aria-label="Effacer">✕</button>
         </div>
+        <div class="fsctrl" id="fsctrl" role="group" aria-label="Taille du texte"><button id="fsdown" aria-label="Réduire le texte">A−</button><button id="fsup" aria-label="Agrandir le texte">A+</button></div>
         <button class="themebtn" id="themebtn" aria-label="Thème">◐</button>
       </div>
       <div class="filterrow">
@@ -1738,6 +1757,24 @@ function initTheme(){
   };
 }
 
+/* ---------- Taille du texte (A−/A+) : 3 paliers, persistant ---------- */
+let FS=0; const FSLABEL=['Normal','Grand','Très grand'];
+function applyFont(l){
+  l=Math.max(0,Math.min(2,l|0)); FS=l;
+  if(l===0) document.documentElement.removeAttribute('data-fs');
+  else document.documentElement.setAttribute('data-fs',String(l));
+  try{ localStorage.setItem('ctg-fs',String(l)); }catch(e){}
+  const d=document.getElementById('fsdown'), u=document.getElementById('fsup');
+  if(d) d.disabled=(l===0); if(u) u.disabled=(l===2);
+}
+function initFont(){
+  let v=0; try{ v=parseInt(localStorage.getItem('ctg-fs'))||0; }catch(e){}
+  applyFont(v);
+  const d=document.getElementById('fsdown'), u=document.getElementById('fsup');
+  if(d) d.onclick=()=>{ applyFont(FS-1); toast('Taille du texte : '+FSLABEL[FS]); };
+  if(u) u.onclick=()=>{ applyFont(FS+1); toast('Taille du texte : '+FSLABEL[FS]); };
+}
+
 /* ---------- Mobile ---------- */
 function closeMobile(){document.getElementById('sidebar').classList.remove('show');document.getElementById('backdrop').classList.remove('show');}
 document.getElementById('mobtoggle').onclick=()=>{document.getElementById('sidebar').classList.toggle('show');document.getElementById('backdrop').classList.toggle('show');};
@@ -1773,6 +1810,7 @@ function route(){
 }
 window.addEventListener('hashchange', ()=>{ if(A.length && !location.hash.startsWith('#art-')) route(); });
 initTheme();
+initFont();
 initFilter();
 (function(){ const f=document.getElementById('footcopy'); if(f) f.textContent='© '+new Date().getFullYear()+' CHERIF.'; })();
 results.innerHTML='<div style="padding:70px 20px;text-align:center;color:var(--ink-soft)">Chargement des textes…</div>';
