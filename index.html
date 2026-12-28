@@ -399,6 +399,8 @@ mark{background:var(--mark);color:var(--mark-ink);border-radius:3px;padding:0 2p
 .nav-btn.active.nav-fiches svg{color:var(--accent-ink)}
 .printbtn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--accent);background:var(--accent);color:#fff;font-family:var(--sans);font-size:13px;font-weight:600;padding:7px 14px;border-radius:9px;cursor:pointer;margin-left:auto}
 .printbtn svg{width:16px;height:16px}
+.printbtn.alt{background:var(--surface);color:var(--accent-ink)}
+.printbtn.alt:hover{background:var(--accent-tint)}
 .fichegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-top:14px}
 .fichecard{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;cursor:pointer;transition:all .13s}
 .fichecard:hover{border-color:var(--accent);box-shadow:var(--shadow-sm);transform:translateY(-1px)}
@@ -1262,7 +1264,7 @@ function showFiche(ti){
   const T=THEMES[ti];
   const arts=(T.refs||[]).map(id=>artByUid('code:'+id)).filter(Boolean);
   const intro=(T.body||[]).map(p=>`<p>${esc(p)}</p>`).join('');
-  let html=`<div class="viewhead noprint"><button class="backbtn" id="ficheback">${iconArrow()} Retour aux fiches</button><button class="printbtn" id="ficheprint">${iconPrint()} Imprimer / Enregistrer en PDF</button></div>`;
+  let html=`<div class="viewhead noprint"><button class="backbtn" id="ficheback">${iconArrow()} Retour aux fiches</button><button class="printbtn" id="fichepdf">${iconDownload()} Télécharger en PDF</button><button class="printbtn alt" id="ficheimg">${iconImage()} Partager en image</button></div>`;
   html+=`<div class="fiche" id="fiche">`
     +`<div class="fichehead"><div class="fbrand">Code du Travail Guinée · Fiche pratique</div><h1>${esc(T.title||T.label)}</h1></div>`
     +`<div class="fsummary">${intro}</div>`;
@@ -1271,51 +1273,100 @@ function showFiche(ti){
     +`</div>`;
   results.innerHTML=html;
   document.getElementById('ficheback').onclick=()=>showFiches();
-  document.getElementById('ficheprint').onclick=()=>doPrintFiche(ti);
+  document.getElementById('fichepdf').onclick=()=>fichePDF(ti);
+  document.getElementById('ficheimg').onclick=()=>ficheImage(ti);
   window.scrollTo(0,0);
 }
-/* Impression : PC = impression de la page ; mobile / appli installée = page
-   imprimable dédiée ouverte dans le navigateur (window.print() y fonctionne,
-   contrairement au mode « appli » sur iPhone). */
-function doPrintFiche(ti){
-  const coarse = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
-  const ios = /iPad|iPhone|iPod/.test(navigator.userAgent||'') || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
-  if(coarse || ios) printFicheWindow(ti);
-  else { try{ window.print(); }catch(e){ printFicheWindow(ti); } }
+function dlBlob(blob,name){ const u=URL.createObjectURL(blob); const a=document.createElement('a'); a.href=u; a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),6000); }
+/* Charge jsPDF (hébergé en local → marche hors connexion) à la 1re demande */
+function ensureJsPDF(){
+  return new Promise((res,rej)=>{
+    if(window.jspdf && window.jspdf.jsPDF) return res();
+    const s=document.createElement('script'); s.src='jspdf.umd.min.js';
+    s.onload=()=>{ (window.jspdf&&window.jspdf.jsPDF)?res():rej(new Error('nojspdf')); };
+    s.onerror=()=>rej(new Error('load'));
+    document.head.appendChild(s);
+  });
 }
-function printFicheWindow(ti){
+/* Export PDF (vrai fichier, multi-pages) — à enregistrer ou partager */
+async function fichePDF(ti){
   const T=THEMES[ti]; if(!T) return;
+  toast('Génération du PDF…');
+  try{ await ensureJsPDF(); }catch(e){ toast('Impossible de charger le générateur PDF'); return; }
   const arts=(T.refs||[]).map(id=>artByUid('code:'+id)).filter(Boolean);
-  const intro=(T.body||[]).map(p=>'<p>'+esc(p)+'</p>').join('');
-  const body=arts.map(ficheArt).join('');
-  const css='*{box-sizing:border-box}body{font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#1f2933;line-height:1.55;margin:0;padding:16px;max-width:820px}'
-   +'h1{font-family:Georgia,serif;font-size:23px;margin:6px 0 0;line-height:1.2}'
-   +'.fbrand{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#1f6a80;font-weight:700}'
-   +'.fichehead{border-bottom:3px solid #1f6a80;padding-bottom:10px;margin-bottom:16px}'
-   +'.fsummary p{margin:0 0 10px}'
-   +'.fsec{font-family:Georgia,serif;font-size:17px;color:#0b5132;border-bottom:1px solid #dce4e8;padding-bottom:5px;margin:22px 0 12px}'
-   +'.fart{border:1px solid #dce4e8;border-radius:10px;padding:12px 15px;margin:10px 0;break-inside:avoid;page-break-inside:avoid}'
-   +'.fart h3{font-family:monospace;font-size:13px;color:#1f6a80;margin:0 0 6px}'
-   +'.ftext p{margin:0 0 7px}'
-   +'.fexp{margin-top:8px;font-size:13px;background:#eef2f4;border-left:3px solid #1f6a80;padding:7px 11px;border-radius:7px}'
-   +'.frh{margin-top:7px;font-size:13px;background:#f5f3ee;border-left:3px solid #c98a00;padding:7px 11px;border-radius:7px}'
-   +'.fichefoot{margin-top:20px;border-top:1px solid #dce4e8;padding-top:10px;font-size:11px;color:#5a6b78}'
-   +'.term{border:none}.xref{color:#1f6a80;text-decoration:none}'
-   +'.pbar{position:sticky;top:0;background:#fff;padding:6px 0 12px}'
-   +'.pbar button{background:#1f6a80;color:#fff;border:0;border-radius:9px;padding:11px 18px;font-size:15px;font-weight:600;cursor:pointer;width:100%}'
-   +'.phint{font-size:12px;color:#5a6b78;margin:8px 2px 0}'
-   +'@media print{.pbar,.phint{display:none}@page{margin:14mm}}';
-  const html='<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(T.title||T.label)+'</title><style>'+css+'</style></head><body>'
-   +'<div class="pbar"><button onclick="window.print()">Imprimer / Enregistrer en PDF</button><div class="phint">Astuce : si rien ne s\'ouvre, utilisez le menu Partager du navigateur puis « Imprimer » ou « Enregistrer en PDF ».</div></div>'
-   +'<div class="fichehead"><div class="fbrand">Code du Travail Guinée · Fiche pratique</div><h1>'+esc(T.title||T.label)+'</h1></div>'
-   +'<div class="fsummary">'+intro+'</div>'
-   +(arts.length?('<h2 class="fsec">Articles de référence</h2>'+body):'')
-   +'<div class="fichefoot"><b>Source :</b> code-travail-guinee.vercel.app · © '+new Date().getFullYear()+' CHERIF. Aide pédagogique et documentaire ; ne remplace pas les textes officiels ni l\'avis d\'un juriste.</div>'
-   +'<scr'+'ipt>setTimeout(function(){try{window.focus();window.print();}catch(e){}},600);</scr'+'ipt>'
-   +'</body></html>';
-  const w=window.open('','_blank');
-  if(!w){ toast("Autorisez les fenêtres pop-up, ou utilisez le menu Partager du navigateur"); return; }
-  w.document.open(); w.document.write(html); w.document.close();
+  const doc=new window.jspdf.jsPDF({unit:'pt',format:'a4'});
+  const PW=doc.internal.pageSize.getWidth(), PH=doc.internal.pageSize.getHeight();
+  const M=48, CW=PW-M*2; let y=M;
+  const need=h=>{ if(y+h>PH-M){ doc.addPage(); y=M; } };
+  function block(text,size,style,color,gap,lh){
+    doc.setFont('helvetica',style||'normal'); doc.setFontSize(size); doc.setTextColor(color||'#1f2933');
+    lh=lh||size*1.35;
+    doc.splitTextToSize(text||'',CW).forEach(l=>{ need(lh); doc.text(l,M,y+size); y+=lh; });
+    if(gap) y+=gap;
+  }
+  block('CODE DU TRAVAIL GUINÉEN · FICHE PRATIQUE',9,'bold','#1f6a80',3);
+  block(T.title||T.label,18,'bold','#111111',8);
+  doc.setDrawColor('#1f6a80'); doc.setLineWidth(2); need(2); doc.line(M,y,PW-M,y); y+=16;
+  (T.body||[]).forEach(p=>block(p,11,'normal','#1f2933',9));
+  if(arts.length){ y+=6; block('Articles de référence',14,'bold','#0b5132',9); }
+  arts.forEach(a=>{ need(44);
+    block('Art. '+a.id,11,'bold','#1f6a80',3);
+    block(a.text||'',10.5,'normal','#1f2933',5);
+    if(a.e) block('Explication. '+a.e,10,'italic','#1c4451',4);
+    if(a.r) block('Conseil RH. '+a.r,10,'italic','#6a4c15',6);
+    y+=4;
+  });
+  y+=6; doc.setDrawColor('#cccccc'); doc.setLineWidth(.5); need(16); doc.line(M,y,PW-M,y); y+=12;
+  block('Source : code-travail-guinee.vercel.app · © '+new Date().getFullYear()+' CHERIF. Aide pédagogique et documentaire ; ne remplace pas les textes officiels ni l\'avis d\'un juriste.',8,'normal','#666666',0);
+  const fname='fiche-'+norm(T.label).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'.pdf';
+  const blob=doc.output('blob');
+  const file=new File([blob],fname,{type:'application/pdf'});
+  if(navigator.canShare && navigator.canShare({files:[file]}) && navigator.share){
+    try{ await navigator.share({files:[file],title:(T.title||T.label)}); toast('PDF prêt'); }
+    catch(e){ dlBlob(blob,fname); }
+  } else { dlBlob(blob,fname); toast('PDF enregistré'); }
+}
+/* Export Image (carte résumé) — idéale WhatsApp */
+async function buildFicheCanvas(T){
+  if(document.fonts&&document.fonts.ready){try{await document.fonts.ready;}catch(e){}}
+  const W=1080,PAD=56,CW=W-PAD*2,S=2,accent='#1f5d43';
+  const SERIF='Georgia,"Spectral",serif',SANS='"IBM Plex Sans",system-ui,sans-serif';
+  const c=document.createElement('canvas'),ctx=c.getContext('2d');
+  ctx.font='700 40px '+SERIF; const titleLines=wrapLines(ctx,T.title||T.label,CW);
+  ctx.font='26px '+SANS; const bodyLines=wrapLines(ctx,(T.body||[]).join('\n\n'),CW);
+  ctx.font='20px '+SANS; const refLines=wrapLines(ctx,(T.refs||[]).map(x=>'Art. '+x).join('   ·   '),CW);
+  const LHt=48,LHb=38,LHr=30;
+  let H=PAD+40+titleLines.length*LHt+14+bodyLines.length*LHb+16+26+refLines.length*LHr+30+70+PAD;
+  c.width=W*S;c.height=Math.round(H)*S;ctx.scale(S,S);
+  ctx.fillStyle='#fffdf8';ctx.fillRect(0,0,W,H);
+  ctx.fillStyle=accent;ctx.fillRect(0,0,10,H);
+  let y=PAD;
+  ctx.fillStyle=accent;ctx.font='700 18px '+SANS;ctx.fillText('CODE DU TRAVAIL GUINÉEN · FICHE PRATIQUE',PAD,y+16);y+=40;
+  ctx.fillStyle='#22271f';ctx.font='700 40px '+SERIF;titleLines.forEach(l=>{ctx.fillText(l,PAD,y+36);y+=LHt;});y+=14;
+  ctx.fillStyle='#2c3328';ctx.font='26px '+SANS;bodyLines.forEach(l=>{if(l)ctx.fillText(l,PAD,y+26);y+=LHb;});y+=16;
+  ctx.fillStyle='#1f6a80';ctx.font='700 17px '+SANS;ctx.fillText('ARTICLES DE RÉFÉRENCE',PAD,y+14);y+=26;
+  ctx.fillStyle='#54594c';ctx.font='20px '+SANS;refLines.forEach(l=>{ctx.fillText(l,PAD,y+16);y+=LHr;});
+  const fy=H-PAD-54;
+  ctx.strokeStyle='#dfdacb';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(PAD,fy);ctx.lineTo(W-PAD,fy);ctx.stroke();
+  let tx=PAD;const ly=fy+14;
+  if(typeof LOGO_IMG!=='undefined'&&LOGO_IMG){try{ctx.drawImage(LOGO_IMG,PAD,ly,42,42);tx=PAD+54;}catch(e){}}
+  ctx.fillStyle='#22271f';ctx.font='600 21px '+SANS;ctx.fillText('Code du Travail & Convention minière — Guinée',tx,ly+18);
+  ctx.fillStyle='#54594c';ctx.font='18px '+SANS;ctx.fillText('code-travail-guinee.vercel.app',tx,ly+40);
+  const fx=W-PAD-54;['#ce1126','#fcd116','#009460'].forEach((col,i)=>{ctx.fillStyle=col;ctx.fillRect(fx+i*18,ly+12,16,20);});
+  ctx.strokeStyle='#e4dfd0';ctx.lineWidth=2;ctx.strokeRect(1,1,W-2,H-2);
+  return c;
+}
+async function ficheImage(ti){
+  const T=THEMES[ti]; if(!T) return;
+  toast('Génération de l’image…');
+  let c; try{ c=await buildFicheCanvas(T); }catch(e){ toast('Échec de la génération'); return; }
+  const name='fiche-'+norm(T.label).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+  c.toBlob(blob=>{
+    if(!blob){ toast('Échec de la génération'); return; }
+    const file=new File([blob],name+'.jpg',{type:'image/jpeg'});
+    if(navigator.canShare && navigator.canShare({files:[file]}) && navigator.share){ navigator.share({files:[file],title:(T.title||T.label)}).catch(()=>{}); }
+    else { dlBlob(blob,name+'.jpg'); toast('Image enregistrée'); }
+  },'image/jpeg',0.92);
 }
 function findTheme(qn){
   return THEMES.find(t => t.match.some(m => qn.includes(norm(m))));
