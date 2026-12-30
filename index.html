@@ -477,6 +477,9 @@ mark{background:var(--mark);color:var(--mark-ink);border-radius:3px;padding:0 2p
 .fart .fexp,.fart .frh{font-size:calc(13px*var(--rfs,1))}
 .fsummary p,.fart .ftext,.fart .ftext p{font-size:calc(1em*var(--rfs,1))}
 </style>
+<!-- Vercel Web Analytics (stats de consultation, sans cookies) -->
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
 <div class="app">
@@ -543,6 +546,8 @@ if(!Array.isArray(FAV))FAV=[]; if(!Array.isArray(HIST))HIST=[]; if(!Array.isArra
 function isFav(uid){ return FAV.indexOf(uid)>=0; }
 function toggleFav(uid){ const i=FAV.indexOf(uid); if(i>=0)FAV.splice(i,1); else FAV.unshift(uid); lsSet('ctg-fav',FAV); return i<0; }
 function logArt(uid){ HIST=HIST.filter(x=>x!==uid); HIST.unshift(uid); if(HIST.length>40)HIST=HIST.slice(0,40); lsSet('ctg-hist',HIST); }
+/* Statistiques : événement « article consulté » (Vercel Web Analytics) */
+function vaEvent(name,data){ try{ if(window.va) window.va('event', data?{name:name,data:data}:{name:name}); }catch(e){} }
 function logQ(q){ q=(q||'').trim(); if(!q)return; QHIST=QHIST.filter(x=>x.toLowerCase()!==q.toLowerCase()); QHIST.unshift(q); if(QHIST.length>15)QHIST=QHIST.slice(0,15); lsSet('ctg-q',QHIST); }
 function artByUid(uid){ const i=(uid||'').indexOf(':'); if(i<0)return null; const s=uid.slice(0,i), id=uid.slice(i+1); return (s==='ccmc'?CONV:CODE).find(x=>x.id===id); }
 
@@ -1001,6 +1006,7 @@ function backLabel(){
 function showArticle(uid){
   const a=artByUid(uid); if(!a){ showHome(); return; }
   logArt(uid);
+  vaEvent('Article consulté', { article: uid });
   history.replaceState(null,'','#a='+uid);
   setActiveNav(null);
   const pill = a.src==='ccmc'?'<span class="srcpill conv">Convention</span>':'<span class="srcpill code">Code</span>';

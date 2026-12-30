@@ -1,7 +1,7 @@
 /* Service worker — Code du Travail Guinée
    Rend la plateforme utilisable hors connexion.
    À chaque mise à jour du contenu, incrémentez CACHE_VERSION. */
-const CACHE_VERSION = 'ctg-v26';
+const CACHE_VERSION = 'ctg-v27';
 const CACHE = CACHE_VERSION;
 
 /* Fichiers de l'application à garder en cache (« app shell » + données) */
@@ -43,6 +43,8 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
 
   const url = new URL(req.url);
+  /* Vercel Web Analytics : toujours réseau, jamais de cache (script + mesures) */
+  if (url.pathname.startsWith('/_vercel/')) return;
   const isJSON = url.pathname.endsWith('.json') || url.pathname.endsWith('.webmanifest');
   const isDoc = req.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname.endsWith('/');
 
