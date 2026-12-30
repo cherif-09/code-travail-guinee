@@ -219,6 +219,27 @@ mark{background:var(--mark);color:var(--mark-ink);border-radius:3px;padding:0 2p
 .playbtn{flex:none;border:1px solid var(--line);background:var(--surface);color:var(--ink-soft);width:32px;height:32px;border-radius:8px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .13s}
 .playbtn:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-tint)}
 .playbtn.on{border-color:var(--accent);color:#fff;background:var(--accent)}
+.nav-report svg{color:#b5452a}
+.nav-btn.active.nav-report svg{color:var(--accent-ink)}
+.reportlink{display:inline-flex;align-items:center;gap:5px;margin-top:12px;border:0;background:none;color:var(--ink-soft);font-family:var(--sans);font-size:12px;cursor:pointer;padding:3px 0}
+.reportlink:hover{color:var(--accent)}
+.reportlink svg{width:13px;height:13px}
+#reportmodal{display:none}
+#reportmodal.show{display:block}
+.rpt-ov{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:90}
+.rpt-card{position:fixed;z-index:91;left:50%;top:50%;transform:translate(-50%,-50%);width:min(440px,92vw);background:var(--surface);border:1px solid var(--line-strong);border-radius:14px;box-shadow:var(--shadow);padding:16px 18px;font-family:var(--sans)}
+.rpt-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.rpt-h b{font-family:var(--serif);font-size:16px;color:var(--ink)}
+.rpt-x{border:0;background:none;color:var(--ink-soft);font-size:18px;cursor:pointer;line-height:1}
+.rpt-ctx{font-size:12.5px;color:var(--ink-soft);background:var(--surface-2);border-radius:8px;padding:8px 11px;margin-bottom:10px}
+.rpt-card textarea{width:100%;font-family:var(--sans);font-size:14px;line-height:1.5;border:1.5px solid var(--line-strong);border-radius:10px;padding:10px;resize:vertical;color:var(--ink);background:var(--surface);outline:none;box-sizing:border-box}
+.rpt-card textarea:focus{border-color:var(--accent)}
+.rpt-btns{display:flex;gap:8px;margin-top:12px}
+.rpt-btns button{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;border-radius:10px;padding:11px;font-family:var(--sans);font-size:14px;font-weight:600;cursor:pointer;color:#fff}
+.rpt-wa{background:#25d366}
+.rpt-mail{background:var(--accent)}
+.rpt-btns svg{width:17px;height:17px}
+.rpt-note{font-size:11px;color:var(--ink-soft);margin:10px 0 0;text-align:center;line-height:1.4}
 .playbtn svg{width:16px;height:16px}
 #audiobar{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:70;max-width:calc(100% - 24px);display:none;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line-strong);border-radius:12px;box-shadow:var(--shadow);padding:9px 12px;font-family:var(--sans)}
 #audiobar.show{display:flex}
@@ -505,6 +526,7 @@ mark{background:var(--mark);color:var(--mark-ink);border-radius:3px;padding:0 2p
 <div id="lexpop"></div>
 <div id="sharemenu"></div>
 <div id="audiobar" role="region" aria-label="Lecture audio"></div>
+<div id="reportmodal"></div>
 <div id="toast"></div>
 
 <script>
@@ -656,6 +678,12 @@ function buildNav(){
   fic.onclick=()=>{ showFiches(); closeMobile(); };
   nav.appendChild(fic);
 
+  const rep=document.createElement('button');
+  rep.className='nav-btn nav-report'; rep.id='nav-report';
+  rep.innerHTML=`${iconFlag()}<span>Signaler / Suggérer</span>`;
+  rep.onclick=()=>{ openReport(); closeMobile(); };
+  nav.appendChild(rep);
+
   const nt=document.createElement('div'); nt.className='navtitle'; nt.textContent='Code du travail'; nav.appendChild(nt);
   LIVRES.forEach(L=>{
     const arts = CODE.filter(a=>a.ln===L.ln);
@@ -756,6 +784,7 @@ function articleCard(a, term){
     ${title}
     <div class="artbody">${body}</div>
     <div class="panels">${expHtml}${rhHtml}</div>
+    <button class="reportlink" data-report="${a.src}:${esc(a.id)}">${iconFlag()} Signaler une erreur sur cet article</button>
   </article>`;
   return term ? highlight(html, term) : html;
 }
@@ -773,6 +802,8 @@ function iconSpeaker(){return '<svg viewBox="0 0 24 24" fill="none" stroke="curr
 function iconPause(){return '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';}
 function iconPlay(){return '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5v14l12-7z"/></svg>';}
 function iconStop(){return '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="1.5"/></svg>';}
+function iconFlag(){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V4"/><path d="M4 4h12l-2 4 2 4H4"/></svg>';}
+function iconMail(){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>';}
 function iconWhatsapp(){return '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 1.67c2.2 0 4.27.86 5.82 2.42a8.2 8.2 0 0 1 2.42 5.82c0 4.54-3.7 8.24-8.25 8.24a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24zm-2.34 4.3c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.43 1.03 2.6.13.17 1.77 2.7 4.3 3.79.6.26 1.07.41 1.43.53.6.19 1.15.16 1.58.1.48-.07 1.48-.6 1.69-1.19.21-.58.21-1.08.15-1.19-.06-.1-.23-.16-.48-.29-.25-.12-1.48-.73-1.71-.81-.23-.08-.4-.12-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.48-1.38-1.73-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.42z"/></svg>';}
 function iconLink(){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7 0l2-2a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-2 2a5 5 0 0 0 7 7l1-1"/></svg>';}
 function iconCopy(){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';}
@@ -1727,6 +1758,8 @@ window.addEventListener('beforeunload',()=>{ try{speechSynthesis.cancel();}catch
 
 /* ---------- Open article / toggle favorite ---------- */
 document.addEventListener('click',e=>{
+  const rep=e.target.closest('[data-report]');
+  if(rep){ e.preventDefault(); e.stopPropagation(); openReport(rep.dataset.report); return; }
   const spk=e.target.closest('[data-speak]');
   if(spk){ e.preventDefault(); e.stopPropagation(); apStart(spk.dataset.speak); return; }
   const ob=e.target.closest('[data-open]');
@@ -1818,6 +1851,45 @@ function initVoice(){
     try{ rec.start(); }catch(e){ listening=false; mic.classList.remove('on'); }
   };
 }
+
+/* ---------- Signaler / Suggérer (WhatsApp + e-mail pré-remplis) ---------- */
+const REPORT_WA='224621223472', REPORT_MAIL='bangalycherif70@gmail.com';
+function reportCtx(uid){
+  if(!uid) return '';
+  const a=artByUid(uid); if(!a) return '';
+  return 'Art. '+a.id+' ('+(a.src==='ccmc'?'Convention minière':'Code du travail')+')';
+}
+function openReport(uid){
+  const ctx=reportCtx(uid);
+  const m=document.getElementById('reportmodal');
+  m.innerHTML=`<div class="rpt-ov" id="rpt-ov"></div>
+    <div class="rpt-card" role="dialog" aria-label="Signaler ou suggérer">
+      <div class="rpt-h"><b>Signaler une erreur / Suggérer</b><button class="rpt-x" id="rpt-x" aria-label="Fermer">✕</button></div>
+      ${ctx?`<div class="rpt-ctx">À propos de : <b>${esc(ctx)}</b></div>`:''}
+      <textarea id="rpt-msg" rows="4" placeholder="Décrivez l'erreur ou votre suggestion…"></textarea>
+      <div class="rpt-btns">
+        <button class="rpt-wa" id="rpt-wa" type="button">${iconWhatsapp()} WhatsApp</button>
+        <button class="rpt-mail" id="rpt-mail" type="button">${iconMail()} E-mail</button>
+      </div>
+      <p class="rpt-note">Votre message ouvrira WhatsApp ou votre application e-mail, déjà pré-rempli.</p>
+    </div>`;
+  m.classList.add('show');
+  const close=()=>{ m.classList.remove('show'); m.innerHTML=''; };
+  document.getElementById('rpt-ov').onclick=close;
+  document.getElementById('rpt-x').onclick=close;
+  const ta=document.getElementById('rpt-msg'); setTimeout(()=>{try{ta.focus();}catch(e){}},50);
+  function buildBody(){
+    const txt=(ta.value||'').trim();
+    let b='Bonjour, je souhaite signaler une erreur ou faire une suggestion sur Code du Travail Guinée.';
+    if(ctx) b+='\n\nArticle concerné : '+ctx;
+    b+='\n\nMessage : '+(txt||'(à compléter)');
+    b+='\n\n— via code-travail-guinee.vercel.app';
+    return b;
+  }
+  document.getElementById('rpt-wa').onclick=()=>{ window.open('https://wa.me/'+REPORT_WA+'?text='+encodeURIComponent(buildBody()),'_blank'); close(); };
+  document.getElementById('rpt-mail').onclick=()=>{ const sub='Signalement — Code du Travail Guinée'+(ctx?(' ('+ctx+')'):''); location.href='mailto:'+REPORT_MAIL+'?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(buildBody()); close(); };
+}
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ const m=document.getElementById('reportmodal'); if(m&&m.classList.contains('show')){ m.classList.remove('show'); m.innerHTML=''; } } });
 
 /* ---------- Mobile ---------- */
 function closeMobile(){document.getElementById('sidebar').classList.remove('show');document.getElementById('backdrop').classList.remove('show');}
