@@ -1053,6 +1053,7 @@ function backLabel(){
   if(h.startsWith('cmp')) return 'Retour au comparateur';
   if(h.startsWith('faq')) return 'Retour aux questions';
   if(h.startsWith('fiche')) return 'Retour à la fiche';
+  if(h==='quiz') return 'Retour au quiz';
   return 'Retour';
 }
 
@@ -1581,8 +1582,12 @@ function quizOpts(it){ return it.t==='vf' ? ['Vrai','Faux'] : it.opts; }
 function quizCorrect(it){ return it.t==='vf' ? (it.a?0:1) : it.c; }
 function pickQuiz(n){ const a=QUIZ.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); const t=a[i];a[i]=a[j];a[j]=t; } return a.slice(0,Math.min(n,a.length)); }
 function showQuiz(){
+  QZ={ items:pickQuiz(10), answers:[], graded:false };
+  renderQuizQuestions();
+}
+function renderQuizQuestions(){
+  if(!QZ){ showQuiz(); return; }
   location.hash='quiz'; setActiveNav('quiz');
-  QZ={ items:pickQuiz(10), answers:[] };
   let html=backBar()
     +`<div class="resmeta"><h2>Quiz</h2><span class="count">10 questions</span></div>`
     +`<p class="lexintro">Teste tes connaissances sur le Code du travail et la Convention minière. Réponds aux 10 questions, puis valide pour voir ton score et les explications.</p>`;
@@ -1603,6 +1608,7 @@ function showQuiz(){
 }
 function gradeQuiz(){
   if(!QZ){ showQuiz(); return; }
+  QZ.graded=true;
   let score=0;
   QZ.items.forEach((it,qi)=>{ if(QZ.answers[qi]===quizCorrect(it)) score++; });
   const n=QZ.items.length;
@@ -1612,7 +1618,7 @@ function gradeQuiz(){
     +`<div class="qzscore"><div class="qzsc-n">${score}/${n}</div><div class="qzsc-m">${msg}</div></div>`;
   QZ.items.forEach((it,qi)=>{
     const opts=quizOpts(it), ci=quizCorrect(it), ua=QZ.answers[qi], good=(ua===ci);
-    html+=`<div class="qzr ${good?'ok':'ko'}"><div class="qzt">${esc(it.q)}</div>`
+    html+=`<div class="qzr ${good?'ok':'ko'}" id="qzr-${qi}"><div class="qzt">${esc(it.q)}</div>`
       +`<div class="qzans">Ta réponse : <b>${ua==null?'— (non répondue)':esc(opts[ua])}</b> ${good?'✅':'❌'}</div>`
       +(good?'':`<div class="qzans qzgood">Bonne réponse : <b>${esc(opts[ci])}</b></div>`)
       +`<div class="qzexp">${esc(it.exp)}</div>`
@@ -1966,6 +1972,7 @@ document.addEventListener('click',e=>{
   if(ob){ e.preventDefault();
     const card=ob.closest('.card'); let anchor=null, fromUid=null;
     if(card){ anchor=card.id||null; const bdg=card.querySelector('[data-open]'); fromUid=bdg?bdg.dataset.open:null; }
+    else { const qzr=ob.closest('.qzr'); if(qzr) anchor=qzr.id||null; }
     navTo(ob.dataset.open, anchor, fromUid); return; }
   const fb=e.target.closest('[data-fav]');
   if(fb){ e.preventDefault(); const uid=fb.dataset.fav; const added=toggleFav(uid);
@@ -2120,7 +2127,7 @@ function route(){
   else if(h==='faq'){ showFaq(); }
   else if(h.startsWith('fiche=')){ showFiche(h.slice(6)); }
   else if(h==='fiches'){ showFiches(); }
-  else if(h==='quiz'){ showQuiz(); }
+  else if(h==='quiz'){ if(QZ&&QZ.graded){ gradeQuiz(); } else if(QZ&&QZ.items){ renderQuizQuestions(); } else { showQuiz(); } }
   else if(h.startsWith('a=')){ showArticle(h.slice(2)); }
   else if(h.startsWith('art-')){ showHome(); }
   else showHome();
