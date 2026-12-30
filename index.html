@@ -221,6 +221,28 @@ mark{background:var(--mark);color:var(--mark-ink);border-radius:3px;padding:0 2p
 .playbtn.on{border-color:var(--accent);color:#fff;background:var(--accent)}
 .nav-report svg{color:#b5452a}
 .nav-btn.active.nav-report svg{color:var(--accent-ink)}
+.nav-quiz svg{color:#7a3fb0}
+.nav-btn.active.nav-quiz svg{color:var(--accent-ink)}
+.qzq{border:1px solid var(--line);border-radius:12px;padding:13px 15px;margin:12px 0;background:var(--surface)}
+.qzn{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--accent);text-transform:uppercase;letter-spacing:.05em}
+.qzt{font-family:var(--serif);font-size:15.5px;color:var(--ink);margin:6px 0 10px;line-height:1.4}
+.qzopts{display:flex;flex-direction:column;gap:8px}
+.qzopt{text-align:left;border:1.5px solid var(--line-strong);background:var(--surface);color:var(--ink);font-family:var(--sans);font-size:14px;padding:10px 13px;border-radius:9px;cursor:pointer;transition:all .12s}
+.qzopt:hover{border-color:var(--accent)}
+.qzopt.sel{border-color:var(--accent);background:var(--accent-tint);color:var(--accent-ink);font-weight:600}
+.qzvalid{display:block;width:100%;margin:16px 0 8px;border:0;border-radius:11px;background:var(--accent);color:#fff;font-family:var(--sans);font-size:15px;font-weight:600;padding:13px;cursor:pointer}
+.qzvalid:hover{background:var(--accent-soft)}
+.qzscore{text-align:center;background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:18px;margin:6px 0 16px}
+.qzsc-n{font-family:var(--serif);font-size:34px;font-weight:700;color:var(--accent)}
+.qzsc-m{font-size:14px;color:var(--ink);margin-top:4px}
+.qzr{border:1px solid var(--line);border-left:4px solid var(--line-strong);border-radius:10px;padding:11px 14px;margin:9px 0;background:var(--surface)}
+.qzr.ok{border-left-color:#2e9e5b}
+.qzr.ko{border-left-color:#d9342b}
+.qzr .qzt{font-size:14px;margin:0 0 7px}
+.qzans{font-size:13px;color:var(--ink);margin:2px 0}
+.qzans.qzgood{color:#2e7d4f;font-weight:600}
+.qzexp{font-size:13px;color:var(--ink-soft);margin:6px 0 4px;line-height:1.5}
+.qzr .xref{margin-top:4px;display:inline-block}
 .reportlink{display:inline-flex;align-items:center;gap:5px;margin-top:12px;border:0;background:none;color:var(--ink-soft);font-family:var(--sans);font-size:12px;cursor:pointer;padding:3px 0}
 .reportlink:hover{color:var(--accent)}
 .reportlink svg{width:13px;height:13px}
@@ -689,6 +711,12 @@ function buildNav(){
   rep.onclick=()=>{ openReport(); closeMobile(); };
   nav.appendChild(rep);
 
+  const qz=document.createElement('button');
+  qz.className='nav-btn nav-quiz'; qz.id='nav-quiz';
+  qz.innerHTML=`${iconQuiz()}<span>Quiz</span>`;
+  qz.onclick=()=>{ showQuiz(); closeMobile(); };
+  nav.appendChild(qz);
+
   const nt=document.createElement('div'); nt.className='navtitle'; nt.textContent='Code du travail'; nav.appendChild(nt);
   LIVRES.forEach(L=>{
     const arts = CODE.filter(a=>a.ln===L.ln);
@@ -718,6 +746,7 @@ function setActiveNav(key){
   else if(key==='cmp') el=document.getElementById('nav-cmp');
   else if(key==='faq') el=document.getElementById('nav-faq');
   else if(key==='fiches') el=document.getElementById('nav-fiches');
+  else if(key==='quiz') el=document.getElementById('nav-quiz');
   else if(typeof key==='string' && key.startsWith('ct')) el=document.querySelector('.conv-btn[data-ct="'+key.slice(2)+'"]');
   else el=document.querySelector('.livre-btn[data-ln="'+key+'"]');
   if(el) el.classList.add('active');
@@ -1430,6 +1459,84 @@ async function ficheImage(ti){
     else { dlBlob(blob,name+'.jpg'); toast('Image enregistrée'); }
   },'image/jpeg',0.92);
 }
+/* ---------- Quiz (apprendre en s'amusant) — questions basées sur de VRAIS articles ---------- */
+function iconQuiz(){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.2 9.1a2.8 2.8 0 0 1 5.4 1c0 1.9-2.7 2.3-2.7 4"/><circle cx="12" cy="17.4" r=".6" fill="currentColor" stroke="none"/></svg>';}
+const QUIZ=[
+ {t:'qcm',q:"Quelle est la durée légale du travail par semaine (secteur privé) ?",opts:["35 heures","40 heures","48 heures"],c:1,exp:"La durée légale est de 40 heures par semaine (art. 221.1).",ref:"code:221.1"},
+ {t:'vf',q:"La simple « perte de confiance » suffit à justifier un licenciement.",a:false,exp:"Faux : seuls des faits objectivement vérifiables comptent (art. 172.5 et 172.6).",ref:"code:172.5"},
+ {t:'vf',q:"En cas de faute grave, aucun préavis n'est dû au salarié licencié.",a:true,exp:"Vrai (art. 172.29).",ref:"code:172.29"},
+ {t:'qcm',q:"À partir de combien de mois d'ancienneté a-t-on droit à l'indemnité de licenciement ?",opts:["6 mois","12 mois","24 mois"],c:1,exp:"Il faut avoir travaillé effectivement au moins 12 mois (art. 172.30).",ref:"code:172.30"},
+ {t:'qcm',q:"À partir de quel âge minimum peut-on être embauché ?",opts:["14 ans","16 ans","18 ans"],c:1,exp:"L'âge minimum pour conclure un contrat de travail est de 16 ans (art. 121.4).",ref:"code:121.4"},
+ {t:'qcm',q:"Durée maximale d'un CDD à terme précis (renouvellement compris) ?",opts:["1 an","2 ans","4 ans"],c:1,exp:"Deux ans maximum ; au-delà, requalification en CDI (art. 122.3).",ref:"code:122.3"},
+ {t:'qcm',q:"Combien de jours de congés payés par mois de service ?",opts:["1,5 jour","2 jours","2,5 jours ouvrables"],c:2,exp:"2,5 jours ouvrables par mois de service (art. 222.8).",ref:"code:222.8"},
+ {t:'vf',q:"Les jours de maladie peuvent être déduits du congé annuel.",a:false,exp:"Faux : ils ne peuvent pas être déduits du congé (art. 222.13).",ref:"code:222.13"},
+ {t:'qcm',q:"Le préavis d'un cadre licencié est de :",opts:["1 mois","2 mois","3 mois"],c:2,exp:"3 mois pour les cadres, 2 pour la maîtrise, 1 pour l'exécution (art. 172.23).",ref:"code:172.23"},
+ {t:'qcm',q:"Durée maximale d'une mission d'intérim (travail temporaire) ?",opts:["3 mois","6 mois","12 mois"],c:1,exp:"Six mois maximum (art. 133.10).",ref:"code:133.10"},
+ {t:'vf',q:"La discrimination au travail est interdite sous toutes ses formes.",a:true,exp:"Vrai (art. 4).",ref:"code:4"},
+ {t:'vf',q:"L'employeur peut licencier une femme pendant son congé de maternité.",a:false,exp:"Faux : c'est interdit pendant le congé de maternité (art. 153.5).",ref:"code:153.5"},
+ {t:'qcm',q:"Un licenciement injustifié coûte à l'employeur au moins :",opts:["3 mois de salaire","6 mois de salaire","1 mois de salaire"],c:1,exp:"Au moins 6 mois de salaire (art. 172.10) ; un vice de procédure ajoute 3 mois (art. 172.14).",ref:"code:172.10"},
+ {t:'vf',q:"Les heures supplémentaires donnent droit à une majoration de salaire.",a:true,exp:"Vrai (art. 221.6).",ref:"code:221.6"},
+ {t:'qcm',q:"Le travail de nuit correspond au travail effectué entre :",opts:["20h et 6h","21h et 5h","22h et 4h"],c:1,exp:"Entre 21h et 5h du matin (art. 221.8).",ref:"code:221.8"},
+ {t:'vf',q:"Un contrat de travail non clairement qualifié est présumé être un CDI.",a:true,exp:"Vrai : le CDI est la forme de droit commun (art. 121.3).",ref:"code:121.3"},
+ {t:'qcm',q:"La période d'essai d'un cadre ne peut dépasser :",opts:["1 mois","3 mois","6 mois"],c:1,exp:"3 mois pour un cadre, 1 mois pour les autres ; elle doit être écrite (art. 121.6).",ref:"code:121.6"},
+ {t:'vf',q:"Tous les salariés ont droit à un salaire minimum garanti (SMIG).",a:true,exp:"Vrai (art. 241.7).",ref:"code:241.7"},
+ {t:'vf',q:"Pour un même travail, l'employeur peut payer différemment un homme et une femme.",a:false,exp:"Faux : égalité de rémunération pour un travail de valeur égale (art. 241.2).",ref:"code:241.2"},
+ {t:'qcm',q:"À la fin d'un CDD, l'indemnité de fin de contrat est d'environ :",opts:["2 %","5 %","10 %"],c:1,exp:"5 % du total des rémunérations perçues (art. 171.2).",ref:"code:171.2"},
+ {t:'vf',q:"Avant de licencier, l'employeur doit convoquer le salarié à un entretien préalable.",a:true,exp:"Vrai, par lettre reçue au moins 5 jours avant (art. 172.11).",ref:"code:172.11"},
+ {t:'vf',q:"Tout employeur ou travailleur a droit au respect de sa dignité.",a:true,exp:"Vrai (art. 5).",ref:"code:5"},
+ {t:'qcm',q:"Dans la Convention des mines, la prime d'ancienneté est calculée sur :",opts:["le salaire de base","le salaire net","les primes"],c:0,exp:"Sur le salaire de base (art. 77 de la Convention).",ref:"ccmc:77"},
+ {t:'vf',q:"Le règlement intérieur est obligatoire dans toutes les entreprises.",a:true,exp:"Vrai (art. 211.1).",ref:"code:211.1"},
+ {t:'vf',q:"Une sanction disciplinaire doit être proportionnée à la gravité de la faute.",a:true,exp:"Vrai ; le juge peut annuler une sanction disproportionnée (art. 212.4).",ref:"code:212.4"},
+ {t:'qcm',q:"Le chômage technique, c'est :",opts:["un licenciement définitif","une interruption collective temporaire du travail","une démission"],c:1,exp:"Une interruption collective temporaire du travail due à des causes conjoncturelles ou accidentelles (art. 155.1).",ref:"code:155.1"}
+];
+let QZ=null;
+function quizOpts(it){ return it.t==='vf' ? ['Vrai','Faux'] : it.opts; }
+function quizCorrect(it){ return it.t==='vf' ? (it.a?0:1) : it.c; }
+function pickQuiz(n){ const a=QUIZ.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); const t=a[i];a[i]=a[j];a[j]=t; } return a.slice(0,Math.min(n,a.length)); }
+function showQuiz(){
+  location.hash='quiz'; setActiveNav('quiz');
+  QZ={ items:pickQuiz(10), answers:[] };
+  let html=backBar()
+    +`<div class="resmeta"><h2>Quiz</h2><span class="count">10 questions</span></div>`
+    +`<p class="lexintro">Teste tes connaissances sur le Code du travail et la Convention minière. Réponds aux 10 questions, puis valide pour voir ton score et les explications.</p>`;
+  QZ.items.forEach((it,qi)=>{
+    html+=`<div class="qzq"><div class="qzn">Question ${qi+1}</div><div class="qzt">${esc(it.q)}</div><div class="qzopts">`
+      + quizOpts(it).map((o,oi)=>`<button class="qzopt" type="button" data-qi="${qi}" data-oi="${oi}">${esc(o)}</button>`).join('')
+      + `</div></div>`;
+  });
+  html+=`<button class="qzvalid" id="qzvalid" type="button">Valider mes réponses</button>`;
+  results.innerHTML=html; wireBack();
+  results.querySelectorAll('.qzopt').forEach(b=>b.onclick=()=>{
+    const qi=+b.dataset.qi; QZ.answers[qi]=+b.dataset.oi;
+    b.parentNode.querySelectorAll('.qzopt').forEach(x=>x.classList.remove('sel'));
+    b.classList.add('sel');
+  });
+  document.getElementById('qzvalid').onclick=gradeQuiz;
+  window.scrollTo(0,0);
+}
+function gradeQuiz(){
+  if(!QZ){ showQuiz(); return; }
+  let score=0;
+  QZ.items.forEach((it,qi)=>{ if(QZ.answers[qi]===quizCorrect(it)) score++; });
+  const n=QZ.items.length;
+  const msg = score>=8?'Excellent ! 🎉' : score>=5?'Bien joué 👍' : 'Continue, tu progresses !';
+  let html=backBar()
+    +`<div class="resmeta"><h2>Résultat</h2></div>`
+    +`<div class="qzscore"><div class="qzsc-n">${score}/${n}</div><div class="qzsc-m">${msg}</div></div>`;
+  QZ.items.forEach((it,qi)=>{
+    const opts=quizOpts(it), ci=quizCorrect(it), ua=QZ.answers[qi], good=(ua===ci);
+    html+=`<div class="qzr ${good?'ok':'ko'}"><div class="qzt">${esc(it.q)}</div>`
+      +`<div class="qzans">Ta réponse : <b>${ua==null?'— (non répondue)':esc(opts[ua])}</b> ${good?'✅':'❌'}</div>`
+      +(good?'':`<div class="qzans qzgood">Bonne réponse : <b>${esc(opts[ci])}</b></div>`)
+      +`<div class="qzexp">${esc(it.exp)}</div>`
+      +(it.ref?`<button class="xref" type="button" data-open="${esc(it.ref)}">Voir l'article →</button>`:'')
+      +`</div>`;
+  });
+  html+=`<button class="qzvalid" id="qzreplay" type="button">Rejouer (nouvelles questions)</button>`;
+  results.innerHTML=html; wireBack();
+  document.getElementById('qzreplay').onclick=showQuiz;
+  window.scrollTo(0,0);
+}
 function findTheme(qn){
   return THEMES.find(t => t.match.some(m => qn.includes(norm(m))));
 }
@@ -1926,6 +2033,7 @@ function route(){
   else if(h==='faq'){ showFaq(); }
   else if(h.startsWith('fiche=')){ showFiche(h.slice(6)); }
   else if(h==='fiches'){ showFiches(); }
+  else if(h==='quiz'){ showQuiz(); }
   else if(h.startsWith('a=')){ showArticle(h.slice(2)); }
   else if(h.startsWith('art-')){ showHome(); }
   else showHome();
