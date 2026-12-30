@@ -80,7 +80,10 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);f
 .nav{padding:10px 12px 40px}
 .nav .navtitle{font-size:10.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-soft);font-weight:600;padding:14px 8px 6px}
 .nav .navtitle.conv{color:var(--conv-ink)}
-.nav button.navtitle.navtog{width:100%;display:flex;align-items:center;justify-content:space-between;gap:6px;border:0;background:none;cursor:pointer;font-family:var(--sans);border-radius:8px}
+.nav button.navtitle.navtog{width:100%;display:flex;align-items:center;gap:9px;border:0;background:none;cursor:pointer;font-family:var(--sans);border-radius:8px;text-align:left;font-size:13.5px;font-weight:700;color:var(--ink);text-transform:none;letter-spacing:normal;padding:9px 10px;line-height:1.3;margin-top:6px}
+.nav button.navtitle.navtog.conv{color:var(--conv-ink)}
+.nav .navtog .navlabel{flex:1;min-width:0}
+.nav .navtog svg:not(.chev){width:16px;height:16px;flex:none;stroke-width:2}
 .nav button.navtitle.navtog:hover{background:var(--surface-2)}
 .nav .navtog .chev{width:14px;height:14px;flex:none;transition:transform .2s ease;opacity:.7}
 .nav .navtog.open .chev{transform:rotate(180deg)}
@@ -723,7 +726,7 @@ function buildNav(){
   qz.onclick=()=>{ showQuiz(); closeMobile(); };
   nav.appendChild(qz);
 
-  const nt=document.createElement('button'); nt.type='button'; nt.id='navtog-code'; nt.className='navtitle navtog'; nt.setAttribute('aria-expanded','false'); nt.innerHTML='<span>Code du travail</span>'+iconChevron(); nt.onclick=()=>toggleNavGroup('code'); nav.appendChild(nt); const grpCode=document.createElement('div'); grpCode.className='navgroup'; grpCode.id='grp-code'; nav.appendChild(grpCode);
+  const nt=document.createElement('button'); nt.type='button'; nt.id='navtog-code'; nt.className='navtitle navtog'; nt.setAttribute('aria-expanded','false'); nt.innerHTML=iconBook()+'<span class="navlabel">Code du travail</span>'+iconChevron(); nt.onclick=()=>toggleNavGroup('code'); nav.appendChild(nt); const grpCode=document.createElement('div'); grpCode.className='navgroup'; grpCode.id='grp-code'; nav.appendChild(grpCode);
   LIVRES.forEach(L=>{
     const arts = CODE.filter(a=>a.ln===L.ln);
     if(!arts.length) return;
@@ -734,7 +737,7 @@ function buildNav(){
     grpCode.appendChild(btn);
   });
 
-  const nt2=document.createElement('button'); nt2.type='button'; nt2.id='navtog-conv'; nt2.className='navtitle conv navtog'; nt2.setAttribute('aria-expanded','false'); nt2.innerHTML='<span>Convention des mines & carrières</span>'+iconChevron(); nt2.onclick=()=>toggleNavGroup('conv'); nav.appendChild(nt2); const grpConv=document.createElement('div'); grpConv.className='navgroup'; grpConv.id='grp-conv'; nav.appendChild(grpConv);
+  const nt2=document.createElement('button'); nt2.type='button'; nt2.id='navtog-conv'; nt2.className='navtitle conv navtog'; nt2.setAttribute('aria-expanded','false'); nt2.innerHTML=iconPick()+'<span class="navlabel">Convention des mines & carrières</span>'+iconChevron(); nt2.onclick=()=>toggleNavGroup('conv'); nav.appendChild(nt2); const grpConv=document.createElement('div'); grpConv.className='navgroup'; grpConv.id='grp-conv'; nav.appendChild(grpConv);
   CONV_TITRES.forEach((T,i)=>{
     const cs=convShort(T.key);
     const btn=document.createElement('button'); btn.className='nav-btn conv-btn'; btn.dataset.ct=i;
