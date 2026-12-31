@@ -534,6 +534,10 @@ mark{background:var(--mark);color:var(--mark-ink);border-radius:3px;padding:0 2p
 .simquizbtn svg{width:17px;height:17px;flex:none}
 .simquizbtn:hover{filter:brightness(.97)}
 .simcount{font-size:12.5px;color:var(--ink-soft);margin:2px 0 8px;font-weight:600}
+.simblocsel{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 12px}
+.simbloc-btn{flex:1;min-width:150px;border:1px solid var(--line-strong);background:var(--surface-2);color:var(--ink-soft);font-family:var(--sans);font-size:13px;font-weight:700;padding:11px 12px;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;text-align:center;line-height:1.25}
+.simbloc-btn.active{background:var(--accent-tint);color:var(--accent-ink);border-color:var(--accent)}
+.simbloc-btn .bn{font-size:11px;background:rgba(0,0,0,.08);border-radius:20px;padding:1px 7px;font-weight:700;flex:none}
 </style>
 <!-- Vercel Web Analytics (stats de consultation, sans cookies) -->
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
@@ -2251,33 +2255,52 @@ function showSimferGate(){
   const ml=document.getElementById('simaskmail'); if(ml) ml.onclick=()=>{ window.location.href='mailto:'+REPORT_MAIL+'?subject='+encodeURIComponent('Demande de code — Accord Cadre SimFer')+'&body='+askMsg; };
   window.scrollTo(0,0);
 }
+const SIMBLOCS=[
+  {key:'regles', label:'Règles de travail'},
+  {key:'disc',   label:'Procédures disciplinaires & conflits'}
+];
+const SIMDISC=['Discipline & comportement','Griefs & différends','Mouvements sociaux (grève)'];
+function simferBloc(chap){ return SIMDISC.indexOf(chap)>=0 ? 'disc' : 'regles'; }
+let SIMBLOC='regles';
 function showSimfer(q){
   if(!simferUnlocked()){ showSimferGate(); return; }
   location.hash='simfer'; setActiveNav('simfer');
   const raw=(q||'').trim();
+  const tabs = SIMBLOCS.map(bl=>{
+    const n=SIMFER.filter(s=>simferBloc(s.chap)===bl.key).length;
+    return `<button class="simbloc-btn${bl.key===SIMBLOC?' active':''}" type="button" data-bloc="${bl.key}">${esc(bl.label)} <span class="bn">${n}</span></button>`;
+  }).join('');
   let html=backBar()
-    +`<div class="resmeta"><h2>Accord Cadre SimFer</h2><span class="count">${SIMFER.length} sections</span></div>`
-    +`<p class="lexintro">Convention appliquée au projet Simandou (Blocs 3 &amp; 4) : Accord-Cadre, Règles de travail et Code de conduite réunis. Recherchez par numéro (ex. 3.3) ou par mot-clé.</p>`
-    +`<div class="simsearch"><input type="search" id="simq" placeholder="Rechercher dans l'Accord SimFer…" value="${esc(raw)}"></div>`
+    +`<div class="resmeta"><h2>Accord Cadre SimFer</h2></div>`
+    +`<p class="lexintro">Convention appliquée au projet Simandou (Blocs 3 &amp; 4). Choisissez un bloc, puis recherchez par numéro (ex. 3.3) ou par mot-clé.</p>`
+    +`<div class="simblocsel">${tabs}</div>`
+    +`<div class="simsearch"><input type="search" id="simq" placeholder="Rechercher dans ce bloc…" value="${esc(raw)}"></div>`
     +`<div class="simtools"><button class="simquizbtn" id="simquizbtn" type="button">${iconQuiz()} Lancer le quiz SimFer</button></div>`
     +`<div id="simlist"></div>`;
   results.innerHTML=html; wireBack();
   const sq=document.getElementById('simq');
   if(sq){ sq.addEventListener('input',()=>renderSimList(sq.value)); }
   const sqb=document.getElementById('simquizbtn'); if(sqb) sqb.onclick=()=>showSimQuiz();
+  results.querySelectorAll('.simbloc-btn').forEach(b=>b.onclick=()=>{
+    SIMBLOC=b.dataset.bloc;
+    results.querySelectorAll('.simbloc-btn').forEach(x=>x.classList.toggle('active',x===b));
+    const si=document.getElementById('simq'); if(si) si.value='';
+    renderSimList('');
+    window.scrollTo(0,0);
+  });
   renderSimList(raw);
   window.scrollTo(0,0);
 }
 function renderSimList(q){
   const el=document.getElementById('simlist'); if(!el) return;
   const raw=(q||'').trim();
-  let list=SIMFER.slice(); let term='';
+  let list=SIMFER.filter(s=>simferBloc(s.chap)===SIMBLOC); let term='';
   if(raw){
     const num=raw.match(/^(\d+(?:\.\d+)?)$/);
-    if(num){ list=SIMFER.filter(s=>s.id===num[1]||s.id.startsWith(num[1]+'.')); }
-    else { const qn=norm(raw); term=raw; list=SIMFER.filter(s=>norm(s.id+' '+s.chap+' '+s.title+' '+s.text+' '+(s.e||'')+' '+(s.r||'')).includes(qn)); }
+    if(num){ list=list.filter(s=>s.id===num[1]||s.id.startsWith(num[1]+'.')); }
+    else { const qn=norm(raw); term=raw; list=list.filter(s=>norm(s.id+' '+s.chap+' '+s.title+' '+s.text+' '+(s.e||'')+' '+(s.r||'')).includes(qn)); }
   }
-  if(!list.length){ el.innerHTML=`<div class="lexnone">Aucune section ne correspond à « ${esc(raw)} ».</div>`; return; }
+  if(!list.length){ el.innerHTML=`<div class="lexnone">Aucune section ne correspond à « ${esc(raw)} » dans ce bloc.</div>`; return; }
   let html='';
   if(raw){ html+=`<div class="simcount">${list.length} section${list.length>1?'s':''}</div>`; }
   const chaps=[]; list.forEach(s=>{ if(chaps.indexOf(s.chap)<0) chaps.push(s.chap); });
