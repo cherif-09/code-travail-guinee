@@ -519,6 +519,15 @@ mark{background:var(--mark);color:var(--mark-ink);border-radius:3px;padding:0 2p
 .simerr{color:#c0392b;font-size:13px;min-height:18px;text-align:left}
 .simsearch{margin:12px 0 6px}
 .simsearch input{width:100%;padding:12px 14px;border:1px solid var(--line-strong);border-radius:10px;font-family:var(--sans);font-size:15px;box-sizing:border-box;background:var(--surface);color:var(--ink)}
+.siminfo{background:#eef4fb;border:1px solid #d4e2f2;color:#2f4b7c;border-radius:10px;padding:12px 14px;font-size:14px;text-align:left;margin:4px 0 16px;display:flex;gap:8px;align-items:flex-start;line-height:1.45}
+.siminfo svg{width:18px;height:18px;flex:none;margin-top:1px}
+.simask-t{text-align:left;font-size:14px;margin:6px 0 10px}
+.simaskrow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.simaskrow button{flex:1;min-width:160px;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:12px 12px;border:0;border-radius:10px;font-family:var(--sans);font-size:14px;font-weight:600;cursor:pointer}
+.simaskrow button svg{width:17px;height:17px;flex:none}
+.simwa{background:#25d366;color:#fff}
+.simmail{background:var(--surface-2);color:var(--ink);border:1px solid var(--line-strong)}
+.simsep{text-align:left;font-size:13px;color:var(--ink-soft);margin:16px 0 8px;font-weight:600;border-top:1px solid var(--line);padding-top:14px}
 </style>
 <!-- Vercel Web Analytics (stats de consultation, sans cookies) -->
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
@@ -2209,13 +2218,16 @@ function simferUnlocked(){ try{ return localStorage.getItem('ctg-simfer')==='1';
 function simById(id){ return SIMFER.find(s=>s.id===id); }
 function showSimferGate(){
   location.hash='simfer'; setActiveNav('simfer');
+  const askMsg = encodeURIComponent("Bonjour, je souhaite obtenir le code d'accès à l'onglet « Accord Cadre SimFer » sur la plateforme code-travail-guinee.vercel.app. Je travaille sur le projet Simfer (Simandou, Blocs 3 & 4). Merci de me communiquer le code.");
   results.innerHTML = backBar()
     + `<div class="resmeta"><h2>Accord Cadre SimFer</h2></div>`
     + `<div class="simgate">`
     + `<div class="simlock">${iconLayers()}</div>`
-    + `<p class="lead">Cet espace réunit l'Accord-Cadre, les Règles de travail et le Code de conduite du projet Simandou (Blocs 3 &amp; 4). Il est réservé aux personnes du projet.</p>`
-    + `<p>Entrez le code d'accès pour l'ouvrir :</p>`
-    + `<div class="simgaterow"><input type="password" id="simcode" placeholder="Code d'accès" autocomplete="off"><button class="qzvalid" id="simopen" type="button">Ouvrir</button></div>`
+    + `<div class="siminfo">${iconLayers()}<span>Cet accord s'applique <b>uniquement au projet Simfer</b> (Simandou, Blocs 3 &amp; 4). Il réunit l'Accord-Cadre, les Règles de travail et le Code de conduite, et l'onglet est réservé aux personnes du projet.</span></div>`
+    + `<p class="simask-t">Vous n'avez pas encore le code d'accès ? Faites-en la demande : vous le recevrez par WhatsApp ou par e-mail.</p>`
+    + `<div class="simaskrow"><button class="simwa" id="simaskwa" type="button">${iconWhatsapp()} Demander par WhatsApp</button><button class="simmail" id="simaskmail" type="button">${iconMail()} Demander par e-mail</button></div>`
+    + `<div class="simsep">Vous avez déjà le code ?</div>`
+    + `<div class="simgaterow"><input type="password" id="simcode" placeholder="Saisissez le code d'accès" autocomplete="off"><button class="qzvalid" id="simopen" type="button">Ouvrir</button></div>`
     + `<div class="simerr" id="simerr"></div>`
     + `</div>`;
   wireBack();
@@ -2226,7 +2238,9 @@ function showSimferGate(){
     else { err.textContent='Code incorrect. Réessayez.'; inp.value=''; inp.focus(); }
   };
   if(btn) btn.onclick=tryOpen;
-  if(inp){ inp.addEventListener('keydown',e=>{ if(e.key==='Enter') tryOpen(); }); inp.focus(); }
+  if(inp){ inp.addEventListener('keydown',e=>{ if(e.key==='Enter') tryOpen(); }); }
+  const wa=document.getElementById('simaskwa'); if(wa) wa.onclick=()=>window.open('https://wa.me/'+REPORT_WA+'?text='+askMsg,'_blank');
+  const ml=document.getElementById('simaskmail'); if(ml) ml.onclick=()=>{ window.location.href='mailto:'+REPORT_MAIL+'?subject='+encodeURIComponent('Demande de code — Accord Cadre SimFer')+'&body='+askMsg; };
   window.scrollTo(0,0);
 }
 function showSimfer(q){
