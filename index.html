@@ -533,6 +533,7 @@ mark{background:var(--mark);color:var(--mark-ink);border-radius:3px;padding:0 2p
 .simquizbtn{display:inline-flex;align-items:center;gap:8px;background:var(--accent-tint);color:var(--accent-ink);border:1px solid var(--accent);border-radius:10px;padding:10px 15px;font-family:var(--sans);font-size:14px;font-weight:700;cursor:pointer}
 .simquizbtn svg{width:17px;height:17px;flex:none}
 .simquizbtn:hover{filter:brightness(.97)}
+.simcount{font-size:12.5px;color:var(--ink-soft);margin:2px 0 8px;font-weight:600}
 </style>
 <!-- Vercel Web Analytics (stats de consultation, sans cookies) -->
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
@@ -2254,34 +2255,39 @@ function showSimfer(q){
   if(!simferUnlocked()){ showSimferGate(); return; }
   location.hash='simfer'; setActiveNav('simfer');
   const raw=(q||'').trim();
-  let list=SIMFER.slice();
+  let html=backBar()
+    +`<div class="resmeta"><h2>Accord Cadre SimFer</h2><span class="count">${SIMFER.length} sections</span></div>`
+    +`<p class="lexintro">Convention appliquée au projet Simandou (Blocs 3 &amp; 4) : Accord-Cadre, Règles de travail et Code de conduite réunis. Recherchez par numéro (ex. 3.3) ou par mot-clé.</p>`
+    +`<div class="simsearch"><input type="search" id="simq" placeholder="Rechercher dans l'Accord SimFer…" value="${esc(raw)}"></div>`
+    +`<div class="simtools"><button class="simquizbtn" id="simquizbtn" type="button">${iconQuiz()} Lancer le quiz SimFer</button></div>`
+    +`<div id="simlist"></div>`;
+  results.innerHTML=html; wireBack();
+  const sq=document.getElementById('simq');
+  if(sq){ sq.addEventListener('input',()=>renderSimList(sq.value)); }
+  const sqb=document.getElementById('simquizbtn'); if(sqb) sqb.onclick=()=>showSimQuiz();
+  renderSimList(raw);
+  window.scrollTo(0,0);
+}
+function renderSimList(q){
+  const el=document.getElementById('simlist'); if(!el) return;
+  const raw=(q||'').trim();
+  let list=SIMFER.slice(); let term='';
   if(raw){
     const num=raw.match(/^(\d+(?:\.\d+)?)$/);
     if(num){ list=SIMFER.filter(s=>s.id===num[1]||s.id.startsWith(num[1]+'.')); }
-    else { const qn=norm(raw); list=SIMFER.filter(s=>norm(s.id+' '+s.chap+' '+s.title+' '+s.text+' '+(s.e||'')+' '+(s.r||'')).includes(qn)); }
+    else { const qn=norm(raw); term=raw; list=SIMFER.filter(s=>norm(s.id+' '+s.chap+' '+s.title+' '+s.text+' '+(s.e||'')+' '+(s.r||'')).includes(qn)); }
   }
-  let html=backBar()
-    +`<div class="resmeta"><h2>Accord Cadre SimFer</h2><span class="count">${SIMFER.length} sections</span></div>`
-    +`<p class="lexintro">Convention appliquée au projet Simandou (Blocs 3 &amp; 4) : Accord-Cadre, Règles de travail et Code de conduite réunis. Recherchez par numéro (ex. 3.3) ou par mot-clé, puis appuyez sur Entrée.</p>`
-    +`<div class="simsearch"><input type="search" id="simq" placeholder="Rechercher dans l'Accord SimFer…" value="${esc(raw)}"></div>`
-    +`<div class="simtools"><button class="simquizbtn" id="simquizbtn" type="button">${iconQuiz()} Lancer le quiz SimFer</button></div>`;
-  if(!list.length){ html+=`<div class="lexnone">Aucune section ne correspond à « ${esc(raw)} ». <button class="pl" id="simclear">Tout afficher</button></div>`; }
-  else {
-    const chaps=[]; list.forEach(s=>{ if(chaps.indexOf(s.chap)<0) chaps.push(s.chap); });
-    chaps.forEach(c=>{
-      const arts=list.filter(s=>s.chap===c);
-      html+=`<div class="srcblock-h simfer" id="simchap-${cssid(c)}">${iconLayers()} ${esc(c)} <span class="c">${arts.length}</span></div>`;
-      html+=arts.map(a=>articleCard(a)).join('');
-    });
-  }
-  results.innerHTML=html; wireBack();
-  const sq=document.getElementById('simq');
-  if(sq){ sq.addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); showSimfer(sq.value); } }); }
-  const sc=document.getElementById('simclear'); if(sc) sc.onclick=()=>showSimfer('');
-  const sqb=document.getElementById('simquizbtn'); if(sqb) sqb.onclick=()=>showSimQuiz();
-  window.scrollTo(0,0);
+  if(!list.length){ el.innerHTML=`<div class="lexnone">Aucune section ne correspond à « ${esc(raw)} ».</div>`; return; }
+  let html='';
+  if(raw){ html+=`<div class="simcount">${list.length} section${list.length>1?'s':''}</div>`; }
+  const chaps=[]; list.forEach(s=>{ if(chaps.indexOf(s.chap)<0) chaps.push(s.chap); });
+  chaps.forEach(c=>{
+    const arts=list.filter(s=>s.chap===c);
+    html+=`<div class="srcblock-h simfer">${iconLayers()} ${esc(c)} <span class="c">${arts.length}</span></div>`;
+    html+=arts.map(a=>articleCard(a, term)).join('');
+  });
+  el.innerHTML=html;
 }
-
 const SIMQUIZ=[
  {t:'vf',q:'L\'Accord-Cadre SimFer s\'applique à la construction des Blocs 3 et 4 de Simandou.',a:true,exp:'Vrai : c\'est son champ d\'application (section 1.1).',ref:'1.1'},
  {t:'vf',q:'Les sous-traitants d\'un Contractant sont aussi soumis à l\'Accord-Cadre.',a:true,exp:'Vrai : l\'Accord s\'applique automatiquement aux sous-traitants (sections 1.1 et 6.3).',ref:'1.1'},
