@@ -1,0 +1,442 @@
+[
+ {
+  "id": "1.1",
+  "chap": "Champ d'application & définitions",
+  "title": "Objet et champ d'application de l'Accord-Cadre",
+  "text": "Le présent Accord-Cadre définit les exigences spécifiques en matière d'emploi local auxquelles tous les Contractants (y compris les « Sous-traitants ») et les fournisseurs de main-d'œuvre doivent se conformer lors de la construction des Blocs 3 et 4 de Simandou (le « Projet »). Après la signature initiale, tout nouveau Contractant engagé pour participer au Projet est immédiatement et systématiquement assujetti à ses modalités. Les parties sont tenues de respecter le Code du travail de la République de Guinée (loi L/2014/072/CNT du 10 janvier 2014), les lois, ordonnances, jugements et conventions collectives applicables en Guinée.",
+  "e": "C'est le texte qui encadre les conditions de travail sur le chantier Simandou Blocs 3 & 4. Il s'impose à toutes les entreprises intervenant sur le Projet et à leurs sous-traitants, en plus du Code du travail guinéen.",
+  "r": "Vérifiez que chaque contrat de sous-traitance renvoie expressément à l'Accord-Cadre. Un nouvel intervenant y est soumis dès son engagement, même sans signature séparée."
+ },
+ {
+  "id": "1.2",
+  "chap": "Champ d'application & définitions",
+  "title": "Personnels exclus de l'Accord-Cadre",
+  "text": "L'Accord ne s'applique pas et exclut expressément : les services de restauration et autres services généraux (y compris le ménage) pour les opérations du camp ; les services de livraison, transport de matériel et d'équipement vers/depuis le camp ou les chantiers ; les services de sécurité et leur personnel ; les Contractants qui construisent des logements de réinstallation ; le personnel de Simfer SA ; le personnel expatrié.",
+  "e": "Certaines catégories de personnel ne relèvent pas de cet accord : restauration/ménage, logistique, sécurité, construction des logements de réinstallation, salariés de Simfer et expatriés.",
+  "r": "Avant d'appliquer une règle de l'Accord à un salarié, vérifiez qu'il n'entre pas dans une catégorie exclue — sinon c'est le droit commun (Code du travail, contrat) qui s'applique."
+ },
+ {
+  "id": "1.3",
+  "chap": "Champ d'application & définitions",
+  "title": "Définitions (FIFO, DIDO, Local, qualifications, etc.)",
+  "text": "Contractant : désigne également un Sous-traitant. Projet : Blocs 3 et 4 de Simandou. FIFO (« Fly In – Fly Out ») : employé engagé pour se rendre à Beyla et en revenir par un vol au départ de Conakry. Local : employé recruté qui vit dans une ville ou un village à moins de 80 km de la concession du site minier. DIDO (« Drive In – Drive Out ») : employé qui vit à plus de 80 km de la concession et utilise le transport routier pour se rendre sur le Projet. Poste non-qualifié : ne nécessite aucune expérience ni formation préalable. Poste semi-qualifié : tâches simples après information ou formation limitée. Poste qualifié : travailleur titulaire d'un certificat de compétence professionnelle. Débauchage : pratique par laquelle un Contractant contacte l'employé d'un concurrent pour le convaincre de travailler pour lui. Ressortissant national : Guinéen. Équipe de nuit : travail entre 20h00 et 06h00. Poste continu : travaux effectués jour, après-midi et nuit par rotation 7 jours sur 7, jours fériés compris. Griefs collectifs : grief concernant un grand nombre d'employés, généralement toute une main-d'œuvre. Force Majeure : circonstances imprévisibles empêchant un Contractant d'exécuter son contrat.",
+  "e": "Ces définitions fixent le vocabulaire de l'accord. Le statut (Local, DIDO, FIFO) dépend surtout de la distance domicile–site (seuil de 80 km) et détermine les droits au transport et au logement.",
+  "r": "Classez chaque salarié dès l'embauche (Local / DIDO / FIFO et niveau de qualification) : ce classement conditionne la grille salariale, les indemnités, le transport et l'hébergement."
+ },
+ {
+  "id": "2.1",
+  "chap": "Emploi sur le projet",
+  "title": "Priorité à l'emploi des Guinéens",
+  "text": "Les Contractants donnent la priorité à l'emploi de Guinéens pour tous les emplois disponibles, qu'ils soient qualifiés, semi-qualifiés ou non-qualifiés. Les expatriés ne sont employés que lorsqu'une ressource guinéenne n'est pas disponible pour remplir les conditions de qualification et de compétence d'un poste. Exigence absolue : les Contractants n'embauchent que des membres des communautés locales (personnes impactées par le Projet) pour tous les postes non-qualifiés. Tous doivent se conformer à la procédure de recrutement des Guinéens qualifiés, semi-qualifiés et non-qualifiés (annexe 5).",
+  "e": "La règle est le recrutement national prioritaire, et une obligation stricte d'embaucher des membres des communautés locales impactées pour les postes non-qualifiés. L'expatrié n'est permis qu'en l'absence de compétence guinéenne disponible.",
+  "r": "Pour tout poste non-qualifié, recrutez dans les communautés impactées et conservez la preuve du recours à la procédure de recrutement. Documentez l'indisponibilité d'un profil guinéen avant tout recours à un expatrié."
+ },
+ {
+  "id": "2.2",
+  "chap": "Emploi sur le projet",
+  "title": "Conditions d'emploi (visite médicale, contrat écrit, CNSS)",
+  "text": "Avant d'être embauché, le candidat subit un examen médical par un médecin agréé afin de déterminer s'il est apte au poste ; seuls les candidats jugés aptes sont recrutés. Les renseignements médicaux sont confidentiels. Outre l'examen préalable, les Contractants prévoient un examen médical au moins une fois par an pour chaque employé. Le Contractant fournit systématiquement un contrat de travail écrit en début d'embauche, enregistre l'employé à la CNSS et fournit à Simfer les preuves de cet enregistrement. Un candidat exclu d'un recrutement à la suite d'une enquête de moralité ne pourra plus travailler pour aucun Contractant sur l'ensemble du Projet.",
+  "e": "Trois obligations fortes à l'embauche : visite médicale d'aptitude (puis annuelle), contrat écrit remis au salarié, et affiliation CNSS prouvée à Simfer. Les données médicales restent confidentielles.",
+  "r": "Mettez en place un circuit d'embauche standard : aptitude médicale → contrat écrit signé → immatriculation CNSS → transmission des preuves à Simfer. Planifiez aussi la visite médicale annuelle."
+ },
+ {
+  "id": "2.3",
+  "chap": "Emploi sur le projet",
+  "title": "Interdiction de débauchage",
+  "text": "En principe, un Contractant ne doit pas « débaucher » les employés d'autres Contractants travaillant sur le Projet, par des incitations financières ou autres, pendant la durée du Projet. Le recrutement peut toutefois progresser si : le candidat a rempli ses obligations contractuelles et a été démobilisé par son employeur (une offre peut alors être présentée immédiatement) ; ou le candidat a démissionné et une période de six (6) semaines s'est écoulée entre la rupture effective de son précédent contrat et sa demande d'emploi — à prouver par un certificat de travail. Si le certificat n'établit pas le délai de six semaines, l'offre ne peut être avancée avant que ce délai soit atteint. Des employeurs peuvent toutefois convenir ensemble du transfert d'un employé, auquel cas ces conditions ne s'appliquent pas. Un licenciement pour négligence grave ou pour participation à une grève doit être signalé à la Direction des Relations avec les Employés de Simfer.",
+  "e": "On ne peut pas « piquer » le salarié d'un autre intervenant du Projet. Deux exceptions : le candidat a été régulièrement démobilisé, ou il a démissionné depuis au moins 6 semaines (certificat de travail à l'appui).",
+  "r": "Avant d'embaucher quelqu'un venant d'un autre Contractant du Projet, exigez un certificat de travail prouvant la démobilisation ou le délai de 6 semaines après démission. Signalez à Simfer tout licenciement pour faute grave ou fait de grève."
+ },
+ {
+  "id": "2.4",
+  "chap": "Emploi sur le projet",
+  "title": "Formation et développement",
+  "text": "Les Contractants élaborent et mettent en œuvre un programme de formation et de développement pour chacun de leurs employés nationaux, comportant deux volets : sessions d'initiation dès le début de l'emploi et formation technique ou professionnelle selon les besoins du poste. Ils définissent aussi un programme d'alphabétisation pour permettre aux employés de lire et comprendre les normes minimales de santé et sécurité. L'objectif est de développer les compétences des employés nationaux pour qu'ils accèdent à des catégories d'emploi plus élevées. Un certificat officiel est remis à tout employé qui réussit un module de formation.",
+  "e": "La formation est obligatoire : initiation à l'embauche, formation métier, et même alphabétisation pour la sécurité. Chaque module réussi donne lieu à un certificat.",
+  "r": "Tenez un plan de formation par salarié (initiation, technique, alphabétisation si besoin) et archivez les certificats délivrés — utile pour la montée en catégorie et les audits Simfer."
+ },
+ {
+  "id": "2.5",
+  "chap": "Emploi sur le projet",
+  "title": "Procédure de paie et bulletin",
+  "text": "Les salaires des travailleurs locaux rémunérés à l'heure sont payés régulièrement, conformément à la politique de rémunération du Contractant et à la législation guinéenne. Le bulletin de paie, remis à l'employé, comporte : nom, catégorie professionnelle, taux horaire ou mensuel, heures normales et supplémentaires, nom de la société, détail de toutes les retenues et tout élément prescrit par la loi (RTS, CNSS, montants forfaitaires, taxe d'apprentissage/contribution à la formation). Les Contractants conservent sur place copies des bulletins, calendriers et registres de salaire à des fins de vérification. Les salaires de base sont payés selon la classification et la catégorie (Annexe 1 « Grille salariale »).",
+  "e": "Le bulletin de paie doit être détaillé et remis à chaque salarié ; l'entreprise garde les copies pour contrôle. Les salaires de base suivent la grille salariale annexée.",
+  "r": "Utilisez un modèle de bulletin conforme (toutes mentions légales + retenues détaillées) et archivez bulletins et registres sur site : ils peuvent être contrôlés par Simfer ou l'Inspection."
+ },
+ {
+  "id": "2.6",
+  "chap": "Emploi sur le projet",
+  "title": "Indemnités (cherté de vie, hébergement, transport)",
+  "text": "Les indemnités de l'Annexe 1 « Grille salariale » sont versées aux employés admissibles. Il existe trois types d'indemnités : cherté de vie, versée à tous les employés ; hébergement, versée à tout employé non hébergé ; transport, réservée aux Locaux et DIDO, et seulement si l'intéressé n'a pas pu utiliser effectivement les véhicules mis à sa disposition par l'employeur.",
+  "e": "Trois primes : la cherté de vie pour tout le monde, l'hébergement pour ceux qui ne sont pas logés, le transport pour les Locaux/DIDO qui n'ont pas pu utiliser le transport de l'employeur.",
+  "r": "Avant de verser une indemnité de transport, vérifiez que le salarié n'a pas eu accès au transport fourni. Ne cumulez pas prime de logement et hébergement en nature (voir aussi l'hébergement)."
+ },
+ {
+  "id": "2.7",
+  "chap": "Emploi sur le projet",
+  "title": "Paiement des salaires (échéance mensuelle)",
+  "text": "Les salaires sont payés mensuellement par virement bancaire, au plus tard le 5e jour du mois suivant. Tout retard de paiement constitue une faute de la part du Contractant, et aucune justification ne sera pertinente au regard des dommages causés aux employés.",
+  "e": "Paie par virement, chaque mois, au plus tard le 5 du mois suivant. Le retard est une faute de l'employeur, sans excuse recevable.",
+  "r": "Calez votre cycle de paie pour virer au plus tard le 5. Un retard vous expose directement : prévoyez une marge de traitement et une trésorerie suffisante."
+ },
+ {
+  "id": "3.1",
+  "chap": "Horaires & rémunération du temps de travail",
+  "title": "Durée du travail et heures d'équivalence",
+  "text": "Conformément au Code du travail, les heures normales sont de huit (8) heures par jour et de 40 heures par semaine. Pour certains emplois soumis aux horaires d'équivalence, la durée hebdomadaire peut varier : 42 heures (personnel des hôpitaux, boulangeries, hôtels, restaurants et assimilés) ; 48 heures (chauffeurs de transport du personnel d'entreprise, ouvriers) ; 52 heures (chauffeurs d'astreinte) ; 55 heures (gardiens). Les heures excédant ces durées sont des heures supplémentaires. L'employeur peut imposer plus de temps de travail via l'équivalence, la récupération, la modulation ou les heures supplémentaires. Les heures supplémentaires sont limitées à cent (100) par an par le Code du travail ; au-delà, une autorisation de l'Inspection générale du travail est requise.",
+  "e": "La base est 8h/jour et 40h/semaine. Certains métiers ont une durée d'équivalence plus longue (42, 48, 52 ou 55h). Au-delà, ce sont des heures supplémentaires, plafonnées à 100/an sans autorisation.",
+  "r": "Identifiez les postes soumis à équivalence (gardiens, chauffeurs…) et paramétrez-les correctement. Suivez le compteur d'heures sup par salarié : au-delà de 100h/an, demandez l'autorisation de l'Inspection."
+ },
+ {
+  "id": "3.2",
+  "chap": "Horaires & rémunération du temps de travail",
+  "title": "Pauses pendant le travail",
+  "text": "Les employés ont droit à une pause-déjeuner non payée de soixante (60) minutes, organisée avec souplesse selon les exigences du travail. Cette pause commence normalement au plus tard cinq (5) heures après le début du quart. Pour une journée de travail de dix (10) heures, l'employé a droit à une deuxième pause de trente (30) minutes. Les horaires et périodes de repos sont programmés pour satisfaire aux exigences du Code du travail.",
+  "e": "Pause déjeuner de 60 min (non payée), à prendre dans les 5 premières heures du poste. Pour une journée de 10h, une 2e pause de 30 min s'ajoute.",
+  "r": "Intégrez ces pauses dans les plannings de quart, surtout pour les journées de 10h. La pause déjeuner n'est pas rémunérée : tenez-en compte dans le calcul du temps de travail effectif."
+ },
+ {
+  "id": "3.3",
+  "chap": "Horaires & rémunération du temps de travail",
+  "title": "Heures supplémentaires (majorations)",
+  "text": "Les heures supplémentaires varient selon les besoins du Projet, moyennant un préavis d'une semaine aux employés. Toute heure travaillée au-delà de quarante (40) heures par semaine est une heure supplémentaire donnant droit à un supplément. Elles sont accumulées chaque semaine et payées : entre 41 et 44 heures par semaine, 1,30 fois le salaire horaire ; plus de 44 heures par semaine, 1,60 fois le salaire horaire. Jours fériés travaillés : l'employé reçoit sa rémunération des heures normales du poste (paie de jour férié) plus les heures effectivement travaillées multipliées par 1,65 du taux de rémunération.",
+  "e": "Au-delà de 40h/semaine : +30 % (de la 41e à la 44e heure) puis +60 % (au-delà de 44h). Un jour férié travaillé est payé encore plus fortement (jour férié + 1,65 des heures faites).",
+  "r": "Prévenez au moins une semaine avant de modifier le volume d'heures sup. Paramétrez les taux 1,30 / 1,60 et le régime des jours fériés dans la paie pour éviter les erreurs de calcul."
+ },
+ {
+  "id": "3.4",
+  "chap": "Horaires & rémunération du temps de travail",
+  "title": "Travail de nuit",
+  "text": "Tout travail entre vingt heures (20h00) et six heures (06h00) est considéré comme travail de nuit. Chaque heure normale de nuit est majorée de 20 %, soit 120 % du salaire horaire applicable. Le travail de nuit pendant un jour férié est payé le double du salaire horaire (100 % supplémentaires) : l'employé qui travaille la nuit d'un jour férié a droit à l'équivalent d'une seule journée plus le salaire d'un jour férié. Les heures supplémentaires pendant un quart de nuit sont payées à 1,3 (130 %) pour les quatre premières heures et 1,6 (160 %) pour les suivantes, le taux étant appliqué au taux horaire de nuit déjà majoré de 120 %.",
+  "e": "Nuit = 20h–6h, payée +20 %. Les heures sup de nuit se calculent sur le taux de nuit déjà majoré. La nuit d'un jour férié est encore plus avantageuse.",
+  "r": "Attention au cumul nuit + heures sup + jour férié : la majoration s'applique en cascade sur le taux de nuit. Vérifiez le paramétrage paie sur un cas réel avant la première paie de nuit."
+ },
+ {
+  "id": "3.5",
+  "chap": "Horaires & rémunération du temps de travail",
+  "title": "Processus continu et modèles de quart",
+  "text": "Les employés en travail continu (jour, après-midi et nuit par rotation sur les sept jours, jours fériés compris) sont rémunérés au même salaire que le travail de jour normal (heures supplémentaires comprises), par référence à l'équivalence mensuelle et à l'égalisation par le repos compensateur. Lorsqu'ils travaillent de façon ininterrompue un poste prolongé de deux heures ou plus, un casse-croûte et un rafraîchissement non alcoolisé leur sont fournis sur le lieu de travail ; à défaut, une prime compensatrice égale à la moitié du taux horaire est payée. Les Contractants peuvent déterminer leurs propres modèles de rotation s'ils respectent le Code du travail et l'Accord-Cadre. Exemple : 4 semaines de 6 jours de 10 heures (60h/semaine) suivies de 2 semaines de repos (240 heures) ; par équivalence et modulation, ces 240 heures réparties sur 6 semaines donnent une moyenne de 40h/semaine.",
+  "e": "Le travail continu/rotation est permis s'il respecte, en moyenne, les limites légales (via équivalence/modulation et repos compensateur). Un poste prolongé de 2h+ donne droit à un en-cas ou une prime.",
+  "r": "Construisez les plannings de rotation en vérifiant la moyenne hebdomadaire (ex. 240h/6 semaines = 40h). Prévoyez l'en-cas pour les prolongations de poste, ou la prime d'une demi-heure de taux horaire."
+ },
+ {
+  "id": "4.1",
+  "chap": "Congés & jours fériés",
+  "title": "Droit et acquisition des congés",
+  "text": "Le droit de jouissance au congé est acquis après une période effective de service égale à un mois (art. 222.12 du Code du travail), mais l'employé ne peut prendre son congé qu'après six (6) mois de service. Pour chaque mois de service effectif, l'employé accumule deux jours et demi (2,5) de congés payés, soit cinq (5) semaines de congés par année d'emploi.",
+  "e": "On acquiert 2,5 jours de congé par mois (≈5 semaines/an). Le droit s'ouvre après 1 mois, mais la prise effective n'est possible qu'après 6 mois de présence.",
+  "r": "Tenez un compteur de congés (2,5 j/mois). N'accordez pas de départ en congé avant 6 mois de service, sauf accord particulier, et planifiez les soldes pour éviter l'accumulation."
+ },
+ {
+  "id": "4.2",
+  "chap": "Congés & jours fériés",
+  "title": "Organisation et allocation de congé",
+  "text": "En début de projet ou d'année, le Contractant planifie les congés de l'ensemble des employés. Les demandes non planifiées doivent parvenir à l'employeur au moins sept (7) jours avant la date de départ, sauf force majeure ; le Contractant confirme la date après avoir consulté l'employé, avec équité et cohérence. L'allocation de congé annuel est calculée conformément à l'article 222.15 du Code du travail : l'employé est payé lorsqu'il part en congé. En cas de résiliation ou d'expiration du contrat, le congé accumulé non pris est payé dans le cadre de l'indemnité de fin de contrat (allocation compensatrice).",
+  "e": "Les congés se planifient à l'avance ; une demande ponctuelle se fait au moins 7 jours avant. Le salarié est payé au moment du congé, et le congé non pris est payé à la fin du contrat.",
+  "r": "Établissez un planning annuel des congés et un formulaire de demande (préavis 7 jours). À chaque départ, calculez l'allocation ; au départ définitif, soldez les congés non pris."
+ },
+ {
+  "id": "4.3",
+  "chap": "Congés & jours fériés",
+  "title": "Congé spécial (événements familiaux)",
+  "text": "Chaque employé bénéficie d'un congé exceptionnel de onze (11) jours par année. Ce congé n'est pas déductible des autres congés légaux et n'entraîne aucune déduction de salaire ; il faut avoir travaillé au moins six (6) mois, sauf en cas de décès. Barème : naissance d'un enfant 4 jours ; baptême d'un enfant 1 jour ; mariage de l'employé 3 jours ; mariage d'un enfant 1 jour ; décès du conjoint ou d'un ascendant en ligne directe 2 jours ; décès du beau-père ou de la belle-mère 2 jours ; mort d'un descendant en ligne directe, d'un frère ou d'une sœur 1 jour. Sauf décès, la demande se fait au superviseur au moins un jour avant, avec autorisation écrite préalable et justificatif officiel. Tout abus fera l'objet de mesures disciplinaires.",
+  "e": "Jusqu'à 11 jours/an de congés pour événements familiaux (naissance 4 j, mariage 3 j, décès proche 2 j…), payés et non déduits des autres congés. Un justificatif officiel est exigé.",
+  "r": "Affichez le barème et exigez le justificatif (acte d'état civil). Enregistrez ces absences séparément des congés annuels pour ne pas les décompter deux fois."
+ },
+ {
+  "id": "4.4",
+  "chap": "Congés & jours fériés",
+  "title": "Congé sans solde et autres absences",
+  "text": "Tout employé souhaitant s'absenter pour un événement personnel adresse à l'employeur, au plus tard 24 heures avant le départ prévu, une demande formelle avec motif valable et obtient une autorisation préalable ; cette absence est non rémunérée. Certains jours non travaillés sont rémunérés conformément au Code du travail, notamment : autorisations exceptionnelles ; congé annuel ; congé de formation syndicale ; congé de maladie avec absence demandée par un médecin et justifiée par un rapport médical ; congé de maternité.",
+  "e": "Le congé sans solde se demande au moins 24h avant et n'est pas payé. D'autres absences restent payées : formation syndicale, maladie justifiée, maternité, etc.",
+  "r": "Exigez une demande écrite pour tout congé sans solde (motif + autorisation). Distinguez clairement en paie les absences rémunérées (maladie justifiée, maternité…) des non rémunérées."
+ },
+ {
+  "id": "4.5",
+  "chap": "Congés & jours fériés",
+  "title": "Jours fériés",
+  "text": "Le Projet observe tous les jours fériés officiels en Guinée, conformément aux articles 222.6 et 222.7 du Code du travail et au décret D/2022/0526/PRG/CNRD/SGG du 2 novembre 2022. Les heures travaillées durant les jours fériés par les employés postés sont rémunérées conformément aux lois en vigueur.",
+  "e": "Les jours fériés officiels guinéens sont respectés ; s'ils sont travaillés, ils sont payés selon la loi (voir aussi la majoration des jours fériés travaillés).",
+  "r": "Tenez à jour le calendrier des fériés officiels et reliez-le au paramétrage paie (majoration jour férié travaillé, cf. heures supplémentaires)."
+ },
+ {
+  "id": "5.1",
+  "chap": "Hébergement, repas & transport",
+  "title": "Hébergement selon le statut (FIFO, Local, DIDO)",
+  "text": "FIFO : les employés bénéficient d'un hébergement pour leurs périodes de travail programmées ; chaque Contractant communique à l'avance son plan de rotation à Simfer et toute modification. Local : en général, l'hébergement n'est pas fourni aux employés locaux, qui perçoivent une indemnité de logement ; un local peut toutefois être logé pour d'importantes activités (poste spécial, activité supplémentaire ou irrégulière, astreinte). DIDO : en principe hébergés pour leurs périodes programmées, ils peuvent choisir de vivre dans la région et touchent alors une allocation de logement ; faute de logement suffisant dans le camp, ils reçoivent l'indemnité de logement. Généralités : l'hébergement n'est pas prévu pour les couples ; tous les résidents s'engagent par écrit à respecter les « Règles d'hébergement du Projet » et le « Code de conduite » (conditions préalables au logement). Le Directeur du camp peut refuser un logement à toute personne qui enfreint les règles ou le code de conduite. En aucun cas un employé logé ne bénéficie d'une prime de logement.",
+  "e": "Le logement dépend du statut : FIFO et DIDO logés en période de travail, Locaux généralement non logés mais indemnisés. Un salarié logé ne touche pas, en plus, la prime de logement.",
+  "r": "Reliez hébergement et indemnité : jamais les deux à la fois. Faites signer l'engagement aux règles d'hébergement avant d'attribuer un logement ; conservez les plans de rotation communiqués à Simfer."
+ },
+ {
+  "id": "5.2",
+  "chap": "Hébergement, repas & transport",
+  "title": "Repas quotidien",
+  "text": "Les employés locaux reçoivent un repas pendant leur pause principale de 60 minutes, quel que soit l'horaire (jour, nuit ou continu). Les résidents profitant de l'hébergement ont tous les jours le petit déjeuner, le déjeuner et le dîner.",
+  "e": "Un repas est fourni pendant la pause principale aux employés locaux ; les résidents du camp ont les trois repas par jour.",
+  "r": "Organisez la restauration pour couvrir tous les horaires (y compris nuit et postes continus) et le transport vers la cantine (voir transport)."
+ },
+ {
+  "id": "5.3",
+  "chap": "Hébergement, repas & transport",
+  "title": "Transport des employés",
+  "text": "Employés locaux : ils rejoignent par leurs propres moyens leur porte d'entrée ou point de ramassage désigné ; ils sont ensuite transportés jusqu'au lieu de travail, puis vers la cantine, et ramenés en fin de journée à leur point de ramassage. DIDO : ils assurent eux-mêmes le transport entre leur résidence et leur point de ramassage/camp ; sur place, ils sont transportés camp ↔ lieu de travail et vers la cantine. FIFO : Simfer assure le transport aérien Conakry ↔ Beyla aux dates utiles ; la journée de voyage aller (Conakry/Beyla) est payée 8 heures au taux de base, la journée de voyage retour n'est pas payée ; les employés rejoignent eux-mêmes l'aéroport de Conakry ; sur place, ils sont transportés aéroport de Beyla ↔ camp ↔ lieu de travail et vers la cantine. Identification : chaque Contractant met en place des moyens adéquats pour identifier ses employés aux fins du transport.",
+  "e": "Le transport dépend du statut. Point clé FIFO : vol Conakry–Beyla pris en charge, jour d'aller payé (8h), jour de retour non payé. Locaux et DIDO rejoignent seuls leur point de ramassage.",
+  "r": "Clarifiez par écrit les points de ramassage et la prise en charge selon le statut. Paramétrez la paie du jour de voyage FIFO (aller payé 8h, retour non payé) pour éviter les litiges."
+ },
+ {
+  "id": "6.1",
+  "chap": "Relations sociales & coordination",
+  "title": "Comité de Coordination des Relations Sociales (CCRS)",
+  "text": "Compte tenu de l'interdépendance des Contractants, l'équipe des Relations avec les Employés de Simfer établit un Comité de Coordination des Relations Sociales (CCRS), composé d'un représentant principal (responsable des relations industrielles) de chaque Contractant, sous la direction de l'équipe Relations avec les Employés de Simfer. Le CCRS se réunit au moins une fois par mois (et plus si nécessaire) ; les procès-verbaux sont préparés et distribués à tous les Contractants et à la direction de Simfer. Objectifs : veiller à l'application effective de l'Accord-Cadre et des procédures annexes ; développer une communication positive et une approche commune pour traiter les questions d'emploi ; permettre aux représentants des Contractants de soulever questions et préoccupations.",
+  "e": "Le CCRS est l'instance mensuelle où tous les intervenants du Projet coordonnent les relations sociales, sous l'égide de Simfer, avec compte rendu écrit.",
+  "r": "Désignez votre représentant au CCRS et participez aux réunions mensuelles. Archivez les PV : ils servent de référence commune en cas de tension sociale."
+ },
+ {
+  "id": "6.2",
+  "chap": "Relations sociales & coordination",
+  "title": "Rapport sur les relations sociales",
+  "text": "En cas d'incident de relations de travail ou de demande syndicale, le Contractant informe l'équipe des Relations avec les Employés de Simfer par écrit dans les 24 heures. En toute hypothèse, le Contractant soumet un rapport hebdomadaire sur les relations de travail dans le format prescrit par Simfer.",
+  "e": "Deux obligations de reporting : alerter Simfer sous 24h en cas d'incident ou de demande syndicale, et envoyer un rapport hebdomadaire.",
+  "r": "Mettez en place une procédure d'alerte 24h et un modèle de rapport hebdomadaire. Désignez un responsable chargé de ce reporting social."
+ },
+ {
+  "id": "6.3",
+  "chap": "Relations sociales & coordination",
+  "title": "Externalisation (sous-traitance)",
+  "text": "Si le Contractant fait appel à un Sous-traitant pour des travaux sur place en son nom, l'Accord-Cadre et toutes les politiques et procédures associées s'appliquent automatiquement à ce Sous-traitant. Le contractant principal est responsable des actes ou manquements du sous-traitant, de ses agents ou employés, comme s'ils émanaient de lui-même ; il doit s'assurer que ses sous-traitants respectent l'Accord-Cadre.",
+  "e": "Le donneur d'ordre reste responsable de ses sous-traitants : l'Accord s'applique à eux automatiquement, et leurs manquements lui sont imputés.",
+  "r": "Insérez une clause de conformité à l'Accord-Cadre dans vos contrats de sous-traitance et contrôlez son application : vous répondez des manquements de vos sous-traitants."
+ },
+ {
+  "id": "6.4",
+  "chap": "Relations sociales & coordination",
+  "title": "Harmonie au travail",
+  "text": "Les employés d'un Contractant peuvent être amenés à travailler à proximité de ceux d'autres employeurs. Les parties veillent à créer et maintenir un esprit d'équipe et de coopération, et à encourager l'harmonie et la collaboration positive à chaque occasion.",
+  "e": "Sur un chantier partagé, l'accord impose un climat de coopération entre équipes de différentes entreprises.",
+  "r": "Sensibilisez les équipes au travail en coactivité et traitez vite les frictions inter-entreprises, au besoin via le CCRS."
+ },
+ {
+  "id": "7.1",
+  "chap": "Discipline & comportement",
+  "title": "Normes de comportement (Code de conduite)",
+  "text": "Les activités se déroulent près de communautés guinéennes : le Projet respecte et sauvegarde la culture locale. Tous les employés doivent se comporter, au travail et en dehors, d'une manière qui ne porte pas atteinte à la réputation du Projet, et respecter le Code de conduite comme condition d'emploi. Sont des exemples (liste non exhaustive) de comportements inacceptables : enfreindre les lois guinéennes ; ne pas respecter les croyances et pratiques religieuses et culturelles d'autrui ; ne pas se comporter avec dignité, courtoisie et respect ; commentaires insultants sur les personnes ou leur culture ; comportement offensant (ivresse incluse) ; atteintes à l'environnement, à la flore et à la faune ; harcèlement sexuel ; relations sexuelles illégales ou inappropriées ; violence sous toutes ses formes ; vandalisme ; toute forme de discrimination ; mise en danger de soi ou d'autrui ; détention, usage ou vente de drogues illicites ; possession, usage ou vente d'alcool sur le chantier ; détention ou usage d'armes à feu ; intrusion sur des terres privées ou zones sensibles ; vol de biens. Toute violation du Code de conduite peut entraîner des mesures disciplinaires pouvant aller jusqu'au licenciement.",
+  "e": "Le Code de conduite fixe un comportement respectueux, au travail comme en dehors, envers les personnes, les cultures locales et l'environnement. Les manquements graves (violence, harcèlement, drogue/alcool, discrimination, vol…) peuvent mener au licenciement.",
+  "r": "Faites signer le Code de conduite à chaque salarié (il fait partie du contrat). Rappelez qu'il s'applique aussi hors du travail, dans les communautés environnantes."
+ },
+ {
+  "id": "7.2",
+  "chap": "Discipline & comportement",
+  "title": "Classement des infractions (simples, graves, lourdes)",
+  "text": "Infractions simples : erreurs, oublis ou manquements légers — ex. quêtes/tombolas non autorisées, introduction d'objets à vendre, distribution de tracts, défaut de port du badge, absence non autorisée ≤ 1 jour, retards fréquents de plus de 15 minutes (2 fois/semaine ou 3 fois/mois), sommeil au travail, paresse, conduite 3 à 10 km/h au-delà de la limite, port inadéquat des EPI, non-respect des règles de restaurant, fumer où c'est interdit, chahut, uriner en plein air. Infractions graves : indiscipline, manquements volontaires ou répétés — ex. propos haineux (racial, politique, religieux), perception de pourboires, inscriptions séditieuses, refus de contrôle/tentative de fuite, médisance, absence non autorisée de 2 jours, retards répétés (3 fois/semaine ou 4 fois/mois), refus d'obéir, refus d'heures supplémentaires, perte répétée d'outils, conduite 11 à 20 km/h au-delà de la limite, destruction d'EPI, reproduction du badge, présence non autorisée entre 20h et 5h, accès non autorisé à une autre zone, infractions de sécurité dangereuses, défaut de signaler un accident, non-port de la ceinture, téléphone en conduisant, comportement offensant ou violent, divulgation d'informations confidentielles, introduction de personnes non autorisées, photos/vidéos non autorisées en zone sensible, faible qualité/quantité de travail, participation à une grève illégale. Infractions lourdes (pouvant aboutir au licenciement) : abandon de poste (≥ 3 jours), enregistrements destinés à nuire, excès de vitesse > 20 km/h, injures/menaces/voies de fait, bagarres, test d'alcool ≥ 0,02 mg ou test positif à une drogue, refus de test, ivresse publique, introduction/vente d'alcool, atteintes aux bonnes mœurs, abus de confiance, divulgation d'informations confidentielles, faux et usage de faux, faux témoignages, possession d'armes, surconsommation de carburant, vandalisme, vol, possession de biens d'autrui, discrimination ou harcèlement manifeste, comportement nuisant à la réputation de Rio Tinto Simfer ou de l'employeur, falsification de documents (pointage, salaires, congés…), chasse d'animaux sauvages dans les zones réservées.",
+  "e": "Les fautes sont classées en 3 niveaux : simples (légères), graves (volontaires/dangereuses) et lourdes (pouvant justifier le licenciement). Les listes sont des exemples, non limitatives.",
+  "r": "Qualifiez chaque fait par rapport à ces trois niveaux avant de sanctionner : la gravité commande la sanction (voir l'échelle). En cas de doute, documentez les faits précisément."
+ },
+ {
+  "id": "7.3",
+  "chap": "Discipline & comportement",
+  "title": "Échelle des sanctions et équivalences",
+  "text": "Toute sanction est prise conformément au Code du travail, à l'issue d'un entretien en présence du travailleur, assisté/représenté par une personne de son choix (personnel de l'entreprise ou syndicat). L'échelle : infraction simple → avertissement verbal (1re), avertissement écrit (2e), mise à pied de 1 à 6 jours (3e) ; infraction grave → mise à pied de 7 à 10 jours, puis licenciement en cas de récidive ; infraction lourde → licenciement. Équivalences : quatre (4) infractions simples équivalent à une (1) infraction grave ; deux (2) infractions graves équivalent à une (1) infraction lourde. Pour apprécier une nouvelle faute : un avertissement verbal/écrit de moins de 3 mois est pris en compte ; une mise à pied de 1 à 6 jours de moins de 6 mois ; une mise à pied de 7 à 10 jours de moins de 12 mois. La sanction est prononcée au plus tôt deux (2) jours ouvrables après l'entretien ; elle est écrite, argumentée, adressée par lettre recommandée ou remise en main propre, avec ampliation à l'Inspection du Travail et à la délégation syndicale.",
+  "e": "La sanction suit une échelle graduée (de l'avertissement au licenciement) et un entretien préalable. Des règles d'équivalence et de « péremption » des sanctions encadrent la récidive.",
+  "r": "Respectez la procédure : entretien → délai de réflexion de 2 jours → sanction écrite et motivée → copie à l'Inspection et au syndicat. Tenez un historique daté des sanctions pour appliquer correctement les équivalences et délais."
+ },
+ {
+  "id": "7.4",
+  "chap": "Discipline & comportement",
+  "title": "Traitement des problèmes de comportement (procédure)",
+  "text": "Corriger les pratiques incompatibles avec un travail sûr et efficace relève du Contractant, selon un processus interactif. Première infraction : le superviseur direct engage une discussion informelle ; si les faits sont établis, un avertissement verbal consigné par écrit est communiqué aux RH. Deuxième infraction (ou première plus grave) : saisine des RH, qui mènent une enquête préliminaire ; si la plainte n'est pas retenue, l'affaire est classée ; si elle est recevable sans possibilité de licenciement, l'employé est sanctionné selon l'article Sanctions (Règles de Travail) ; si un licenciement est envisagé, l'employé est convoqué à un entretien par lettre remise au plus tard 30 jours après l'infraction et au moins 5 jours avant l'entretien, précisant date, heure, lieu, motifs et la possibilité d'être assisté ; un procès-verbal signé est établi. L'employeur observe un délai de réflexion d'au moins deux (2) jours ouvrables avant d'informer l'employé de sa décision. Pendant l'enquête, le contrat peut être suspendu (rémunération normale sans heures supplémentaires si le maintien est dangereux ; suspension sans solde, au plus 10 jours ouvrables, si les faits peuvent entraîner un licenciement). En cas de contestation, l'employé peut recourir à la procédure de résolution des griefs. Un employé licencié pour motif personnel ne pourra plus travailler sur l'ensemble du Projet.",
+  "e": "La gestion d'un écart de comportement est graduée : discussion informelle, puis enquête RH, puis — si licenciement envisagé — convocation écrite (délais de 30 j et 5 j), entretien, PV et délai de réflexion de 2 jours.",
+  "r": "Formalisez chaque étape par écrit (avertissement consigné, PV d'entretien). Respectez les délais (lettre ≤ 30 j après les faits, ≥ 5 j avant l'entretien, 2 j de réflexion) : un vice de procédure fragilise la sanction."
+ },
+ {
+  "id": "8.1",
+  "chap": "Griefs & différends",
+  "title": "Procédure de résolution des griefs",
+  "text": "Tout employé peut invoquer la procédure de résolution des griefs pour régler un problème avec son employeur, en poursuivant le travail normalement. Tout différend survenant en milieu de travail se résout en quatre (4) étapes : Étape 1 — l'employé porte le problème à son superviseur, qui dispose de deux (2) jours ouvrables pour le résoudre ; Étape 2 — s'il n'est pas satisfait, il écrit à son DRH (assisté s'il ne sait pas écrire), qui a deux (2) jours ouvrables pour répondre ; Étape 3 — à défaut, l'employé et son DRH saisissent le service des Relations avec les Employés de Simfer, qui a deux (2) jours pour enquêter et répondre ; Étape 4 — si le problème persiste, l'une ou l'autre partie peut saisir l'Inspection du Travail conformément au Code du travail. Aux étapes 2 à 4, l'employé peut être assisté par une personne de son choix (personnel du Contractant ou syndicat). En cas de conflit collectif, la question est immédiatement portée au département Relations avec les Employés de Simfer (aucun délai fixé) ; à défaut de résolution, l'étape 4 reste ouverte.",
+  "e": "Un désaccord se règle en 4 étapes (superviseur → DRH → Simfer → Inspection du Travail), chacune avec un délai de 2 jours, pendant que le travail continue. Les conflits collectifs remontent directement à Simfer.",
+  "r": "Affichez cette procédure et respectez les délais de réponse de 2 jours à chaque niveau. Tracez chaque étape : cela évite l'escalade et protège l'entreprise en cas de saisine de l'Inspection."
+ },
+ {
+  "id": "9.1",
+  "chap": "Mouvements sociaux (grève)",
+  "title": "Principes et grève légale",
+  "text": "Le Contractant et les employés privilégient la consultation et la négociation ; tout mouvement de type grève ne doit être engagé que conformément au Code du travail et en dernier recours. Ni le Contractant ni les employés ne doivent sanctionner, encourager ou participer à un mouvement social illégal. Aucune disposition n'empêche une partie de demander réparation. Lorsqu'une action collective survient ou est susceptible de survenir, la direction du Contractant se rend disponible avant et pendant pour tenter de résoudre le différend ; pendant ces réunions, les autres employés poursuivent le travail.",
+  "e": "La grève est un dernier recours, encadré par le Code du travail. Les grèves illégales ne doivent être ni soutenues ni organisées, et la direction doit chercher à négocier.",
+  "r": "Au moindre signe de tension, ouvrez le dialogue et documentez vos tentatives de résolution : c'est déterminant pour qualifier une grève de légale ou non et pour la suite (voir mouvement illégal)."
+ },
+ {
+  "id": "9.2",
+  "chap": "Mouvements sociaux (grève)",
+  "title": "Droit de continuer à travailler et protection",
+  "text": "Aucun employé qui choisit de travailler pendant que d'autres font grève ne doit être gêné : tout empêchement, intimidation ou action contre un non-participant peut entraîner une procédure disciplinaire pouvant aller jusqu'au licenciement. Les grévistes ne doivent pas interférer avec les autres employés ni endommager ou menacer des personnes ou des biens. Avant toute grève, les employés doivent respecter les procédures d'arrêt industriel et sécuriser équipements et matériaux pour ne pas risquer de blesser ou d'endommager ; tout équipement en cours de chargement/déchargement par un non-gréviste continue d'être traité pour laisser partir le camion.",
+  "e": "Ceux qui veulent travailler doivent pouvoir le faire sans intimidation. Même en grève, il faut sécuriser le matériel et ne pas mettre en danger les personnes ou les biens.",
+  "r": "Protégez les non-grévistes et sécurisez les installations à l'avance (procédure d'arrêt). Sanctionnez l'intimidation, mais dans le respect de la procédure disciplinaire."
+ },
+ {
+  "id": "9.3",
+  "chap": "Mouvements sociaux (grève)",
+  "title": "Mouvement illégal et obligation de paix",
+  "text": "Si un employé encourage ou participe à une action de type grève non conforme à l'Accord-Cadre ou à la législation, le syndicat ou les personnes d'influence prennent les mesures pour l'en dissuader. Le Contractant et les employés font cesser l'action au plus tôt. Si le Contractant tente avec diligence de résoudre les problèmes conformément à l'Accord-Cadre et au Code du travail sans que l'action cesse, il peut remplacer les employés participants par des employés permanents de remplacement. Obligation de paix : aucune des parties ne sanctionnera, n'encouragera ou ne participera à une grève tant que toutes les procédures de l'Accord-Cadre et du Code du travail n'auront pas été épuisées.",
+  "e": "Une grève illégale (hors procédure) expose à des remplacements de personnel si l'employeur a réellement cherché à résoudre le conflit. Les parties s'engagent à épuiser d'abord toutes les procédures (obligation de paix).",
+  "r": "Avant d'envisager tout remplacement, constituez la preuve de vos démarches de résolution (réunions, courriers, saisines). Le non-respect de l'obligation de paix fragilise la position de la partie qui déclenche l'action."
+ },
+ {
+  "id": "10.1",
+  "chap": "Fin de contrat & démobilisation",
+  "title": "Procédure de démobilisation",
+  "text": "À la fin du contrat, pour quelque raison que ce soit, les employés se conforment aux procédures de démobilisation du Projet. Le Contractant verse le solde de tout compte et remet à chaque employé un « certificat d'emploi » dans les conditions du Code du travail, ainsi que le reçu pour solde de tout compte, le dernier bulletin de paie, le carnet de sécurité sociale et les certificats de formation reçus. Avant tout paiement, l'employé restitue son badge d'accès et l'équipement mis à sa disposition et signe le reçu pour solde de tout compte ; en cas d'absence de l'employé, le montant est conservé jusqu'à l'accomplissement des formalités de départ.",
+  "e": "À la fin du contrat, l'entreprise solde les comptes et remet les documents (certificat d'emploi, dernier bulletin, carnet CNSS, certificats). En échange, le salarié rend badge et équipements et signe le reçu.",
+  "r": "Préparez un « kit de sortie » (certificat d'emploi, reçu pour solde de tout compte, derniers documents) et une check-list de restitution du matériel, à faire signer au départ."
+ },
+ {
+  "id": "10.2",
+  "chap": "Fin de contrat & démobilisation",
+  "title": "Indemnités de fin de contrat et bonus de bonne conduite",
+  "text": "Les employés sous contrat à durée déterminée ont droit à une indemnité de fin de contrat de 5 % du total des salaires bruts perçus pendant l'exécution du contrat. Cette indemnité n'est pas due en cas de résiliation résultant d'une négligence grave ou d'une faute grave de l'employé. À la fin de son contrat, l'employé a droit à un « bonus de bonne conduite » égal à un mois de salaire (dernier salaire brut de référence). Ce bonus n'est pas versé si : le contrat a duré six mois ou moins ; la résiliation anticipée est à l'initiative de l'employé ; la résiliation est due à une faute grave, une négligence grave ou un cas de force majeure ; ou l'employé a participé à une action illégale de type grève pendant son mandat.",
+  "e": "Deux sommes de fin de contrat : l'indemnité de 5 % (CDD) et un bonus de bonne conduite d'un mois de salaire — mais ce bonus se perd en cas de faute grave, de démission anticipée, de contrat ≤ 6 mois ou de grève illégale.",
+  "r": "Intégrez ces deux droits dans vos calculs de fin de contrat et vérifiez les cas d'exclusion du bonus avant de le verser (durée, motif de rupture, comportement)."
+ },
+ {
+  "id": "10.3",
+  "chap": "Fin de contrat & démobilisation",
+  "title": "Chômage technique et suppressions d'emplois",
+  "text": "S'il existe des conditions qui obligent le Contractant à envisager le chômage technique, économique, ou à licencier un ou plusieurs employés, les dispositions des articles 155.1 et 155.2 du Code du travail s'appliquent.",
+  "e": "En cas de chômage technique/économique ou de licenciements, on applique le Code du travail (art. 155.1 et 155.2).",
+  "r": "Avant toute mesure de ce type, suivez la procédure légale (information des délégués/Inspection, durées maximales). Référez-vous aux articles 155.1/155.2 du Code pour les conditions."
+ },
+ {
+  "id": "10.4",
+  "chap": "Fin de contrat & démobilisation",
+  "title": "Force majeure",
+  "text": "Les Contractants se réservent le droit de décréter le principe de « force majeure » si les conditions permettent de l'appliquer.",
+  "e": "L'employeur peut invoquer la force majeure quand des circonstances imprévisibles empêchent l'exécution du contrat (voir la définition).",
+  "r": "N'invoquez la force majeure que sur des circonstances réellement imprévisibles et insurmontables ; documentez-les, car elle a des effets importants (suspension, perte de certains droits)."
+ },
+ {
+  "id": "11.1",
+  "chap": "Durée, entrée en vigueur & litiges",
+  "title": "Durée de l'Accord et entrée en vigueur",
+  "text": "L'Accord-Cadre et les annexes jointes sont valides jusqu'à la fin du Projet (la phase du Projet comprend les activités de mise en service). Pendant sa durée, aucun élément ne peut être rouvert à la négociation ni faire l'objet d'un différend ou d'une action collective. Toute question d'interprétation ou d'application est traitée par la procédure de résolution des griefs et des différends. L'Accord-Cadre prend effet à compter de la date de son enregistrement au tribunal du travail.",
+  "e": "L'accord vaut jusqu'à la fin du Projet et entre en vigueur dès son enregistrement au tribunal du travail. Les désaccords sur son interprétation passent par la procédure de griefs.",
+  "r": "En cas de divergence d'interprétation, n'engagez pas d'action unilatérale : utilisez la procédure de griefs (chap. Griefs & différends)."
+ },
+ {
+  "id": "11.2",
+  "chap": "Durée, entrée en vigueur & litiges",
+  "title": "Litiges",
+  "text": "Tout litige découlant de l'interprétation ou de la mise en œuvre de l'Accord-Cadre est soumis à l'inspection du travail. En cas de non-conciliation, la dernière voie de recours est le Tribunal du Travail.",
+  "e": "Les litiges passent d'abord par l'Inspection du travail (conciliation) ; à défaut d'accord, par le Tribunal du travail.",
+  "r": "Privilégiez la conciliation devant l'Inspecteur avant toute procédure judiciaire : c'est l'étape obligée et souvent la plus rapide."
+ },
+ {
+  "id": "11.3",
+  "chap": "Durée, entrée en vigueur & litiges",
+  "title": "Annexes de l'Accord-Cadre",
+  "text": "L'Accord-Cadre comporte les annexes suivantes : grille salariale ; règles de travail du Projet ; structure de la catégorisation ; classification des emplois ; procédure de recrutement (Guinéens qualifiés, semi-qualifiés et non-qualifiés) ; procédure en cas d'intempéries ; aptitude au travail – mesures drogue & alcool ; code de conduite.",
+  "e": "L'accord renvoie à plusieurs annexes techniques (grille salariale, classification, recrutement, intempéries, drogue & alcool, code de conduite) qui le complètent.",
+  "r": "Pour les montants précis (salaires, indemnités), reportez-vous à la grille salariale (Annexe 1), non reproduite ici ; demandez la version à jour à Simfer/votre employeur."
+ },
+ {
+  "id": "12.1",
+  "chap": "Règles sur site (sécurité & accès)",
+  "title": "Objet des Règles de travail et responsabilités",
+  "text": "Les Règles de Travail rassemblent les obligations, responsabilités et règles applicables à tous les employés sur le site du Projet ; au minimum, le Code du travail guinéen, les conventions collectives applicables, l'Accord-Cadre, les contrats de travail et les politiques en vigueur doivent être respectés. Le « site du projet » comprend tous les baux et sites, l'hébergement, les zones autour des communautés, les parkings et moyens de transport fournis, et les points d'accès. Objet : fixer les obligations de santé, sécurité et discipline ; faire respecter les politiques du projet Simandou ; promouvoir l'éthique, l'hygiène, la santé, la sécurité et le respect de l'environnement. Chaque employé doit en avoir pris connaissance et y souscrire. Responsabilités : traiter chacun avec respect, confiance et dignité ; s'entraider ; partager les expériences ; communiquer honnêtement ; tenir ses engagements ; soutenir les objectifs du projet ; ne jamais dénigrer un collègue ; résoudre les désaccords de bonne foi ; adopter le plus haut niveau de comportement professionnel et éthique.",
+  "e": "Les Règles de travail couvrent tout le site (y compris hébergement et transport) et posent un socle de respect, de sécurité et de discipline que chaque salarié doit connaître et accepter.",
+  "r": "Faites émarger la prise de connaissance des Règles de travail à l'embauche et rappelez leur périmètre large (hébergement, transport, abords du site compris)."
+ },
+ {
+  "id": "12.2",
+  "chap": "Règles sur site (sécurité & accès)",
+  "title": "Instructions du superviseur",
+  "text": "Le Projet exige que chaque employé suive toutes les instructions légales et sûres données par son superviseur. S'il pense ne pas pouvoir exécuter une tâche dans ce cadre, ou n'est pas sûr de le faire en sécurité, il doit en informer immédiatement son superviseur.",
+  "e": "Il faut suivre les instructions sûres et légales du superviseur, mais aussi signaler aussitôt toute tâche qu'on ne peut pas faire en sécurité.",
+  "r": "Encouragez la remontée des doutes de sécurité sans crainte : un refus motivé par la sécurité n'est pas une insubordination."
+ },
+ {
+  "id": "12.3",
+  "chap": "Règles sur site (sécurité & accès)",
+  "title": "Équipement de protection individuelle (EPI)",
+  "text": "Tous les employés reçoivent des vêtements de travail et chaussures de protection (chemises à manches longues, pantalons longs, combinaisons, casque, lunettes de sécurité, bottes à embout d'acier, etc.). Lorsqu'une tâche nécessite une protection supplémentaire (masques, protection auditive et respiratoire), l'employeur la fournit. Le port des EPI est exigé à tout moment, sauf à l'intérieur des installations et bureaux (où casque et lunettes peuvent être retirés). Les EPI ne doivent pas être modifiés ; ils peuvent être exigés pour marcher jusqu'aux portes du site ; ils ne sont remplacés que sur usure normale, après retour de l'équipement usé ; l'employeur tient un registre des remplacements par nom et numéro de badge. L'employé qui perd ou détériore volontairement/par négligence son équipement s'expose à des sanctions.",
+  "e": "Les EPI sont fournis gratuitement et obligatoires sur le site. On ne les modifie pas ; ils sont remplacés en cas d'usure normale contre restitution de l'ancien.",
+  "r": "Tenez un registre de distribution/remplacement des EPI (nom + badge) et intégrez le non-port ou la détérioration volontaire dans la grille des infractions."
+ },
+ {
+  "id": "12.4",
+  "chap": "Règles sur site (sécurité & accès)",
+  "title": "Badge d'identification",
+  "text": "Chaque employé reçoit un badge personnel après l'induction. Le badge doit toujours être porté, visible, et présenté pour accéder aux sites et au transport ; il peut être exigé à tout moment par la sécurité. L'usage du badge d'un autre employé est interdit. Toute perte doit être signalée immédiatement pour remplacement ; le badge est restitué en fin de contrat. L'utilisation frauduleuse du badge après la perte de l'emploi est une faute grave passible de poursuites pour faux et usage de faux. En cas de perte, l'employé présente un certificat de perte délivré par la police et paie cinquante mille francs guinéens (50 000 GNF) pour en obtenir un nouveau.",
+  "e": "Le badge est personnel, obligatoire et visible ; il sert à l'accès et au transport. Sa perte se signale aussitôt (certificat de police + 50 000 GNF pour le refaire) et il se rend en fin de contrat.",
+  "r": "Récupérez systématiquement le badge au départ et bloquez les accès. Documentez les pertes (certificat + reçu des 50 000 GNF)."
+ },
+ {
+  "id": "12.5",
+  "chap": "Règles sur site (sécurité & accès)",
+  "title": "Contrôle et accès aux sites",
+  "text": "Tous les employés se conforment au plan de sécurité et de contrôle d'accès ; l'accès se fait uniquement par les portes désignées et des moyens de transport appropriés. Véhicules et sacs sont soumis à fouille par la sécurité ; tout refus entraîne le retrait du badge et la rétention à la barrière, l'incident étant rapporté et traité avec les RH. Pour sortir du matériel (hors biens personnels confirmés), un bon de sortie du Manager du site est requis. Les outils ou équipements de la société ne sont jamais prêtés à un tiers. Il est interdit de visiter une zone de construction autre que son site de travail sans autorisation formelle et préalable du superviseur.",
+  "e": "L'accès au site est contrôlé (portes désignées, fouilles). Refuser une fouille coûte le badge et l'accès. Sortir du matériel exige un bon de sortie ; on ne circule pas hors de sa zone sans autorisation.",
+  "r": "Informez les salariés que la fouille est une condition d'accès et mettez en place le circuit du bon de sortie pour tout matériel quittant le site."
+ },
+ {
+  "id": "12.6",
+  "chap": "Règles sur site (sécurité & accès)",
+  "title": "Conduite de véhicule et stationnement",
+  "text": "Les conducteurs respectent le Code de la route, les règles spécifiques des chantiers et les règles de sécurité des personnes transportées ; limitations de vitesse et restrictions figurent sur les panneaux. Seules les personnes autorisées ayant réussi le test de « Conduite Défensive » (permis délivré par le Département Formation) peuvent conduire sur le site. Tout incident ou accident est signalé immédiatement au supérieur et au département HSE. Les véhicules personnels ne sont pas autorisés sur les sites et doivent être stationnés dans les zones réservées ; les véhicules du projet sont stationnés selon les exigences des sites, avec précautions pour éviter les dommages.",
+  "e": "Conduire sur site exige une habilitation (test de conduite défensive) et le respect strict des règles. Les véhicules personnels restent aux zones réservées ; tout accident se déclare aussitôt au HSE.",
+  "r": "N'autorisez à conduire que les titulaires du permis « Conduite Défensive » et imposez la déclaration immédiate de tout incident au HSE (le défaut de signalement est une infraction grave)."
+ },
+ {
+  "id": "12.7",
+  "chap": "Règles sur site (sécurité & accès)",
+  "title": "Transport, téléphone et interdictions diverses",
+  "text": "Transport : chaque employeur assure le transport de son personnel selon les normes de santé-sécurité ; le badge est présenté au chauffeur ; le transport de personnes étrangères au projet est strictement interdit sauf autorisation ; il est interdit de fumer et de manger dans les véhicules. Téléphone : l'usage de téléphones portables à des fins non professionnelles est interdit sur les lieux de travail, en marchant ou en conduisant. Vente et affichage : la vente de marchandises/services par des employés et la distribution/l'affichage de posters ou dépliants ne sont pas autorisés. Jeux de hasard : interdits sur les sites. Fumer : autorisé uniquement dans les zones désignées, avant/après le travail et pendant les pauses repas.",
+  "e": "Règles de vie sur site : transport réservé au personnel (badge, pas de passagers extérieurs, ni fumer/manger), pas de téléphone perso en travaillant/conduisant, pas de vente ni d'affichage, pas de jeux d'argent, et on ne fume qu'aux endroits prévus.",
+  "r": "Rappelez ces règles à l'induction et affichez-les. Beaucoup relèvent des infractions simples ou graves : leur rappel écrit facilite la sanction en cas de manquement."
+ },
+ {
+  "id": "12.8",
+  "chap": "Règles sur site (sécurité & accès)",
+  "title": "Travail des enfants",
+  "text": "Le recours au travail des enfants par les Contractants, y compris ceux qui assurent les livraisons, est prohibé. Les personnes de moins de 18 ans ne sont pas autorisées sur les sites du Projet. Simfer se réserve le droit de procéder à des contrôles pour vérifier que les salariés présents ont plus de dix-huit (18) ans.",
+  "e": "Aucune personne de moins de 18 ans n'est admise sur le site : le travail des enfants est strictement interdit, livraisons comprises.",
+  "r": "Contrôlez l'âge à l'embauche (pièce d'identité) et refusez l'accès du site aux mineurs ; incluez cette vérification chez vos sous-traitants et livreurs."
+ },
+ {
+  "id": "12.9",
+  "chap": "Règles sur site (sécurité & accès)",
+  "title": "Aptitude au travail (drogue & alcool) et objets interdits",
+  "text": "Une politique d'« Aptitude au travail » s'applique, incluant des tests systématiques d'alcool et de drogues sur le site. Le refus de s'y soumettre entraîne la suspension immédiate du contrat et l'interdiction d'accès, et peut conduire à des sanctions pouvant aller jusqu'au licenciement. Dossiers médicaux : le contractant peut, par son personnel médical et en toute confidentialité, accéder aux dossiers médicaux d'un employé sous réserve des lois applicables. Objets interdits sur le site : explosifs (sauf autorisation expresse pour les travaux) ; armes, armes à feu et munitions (les petits couteaux à cran d'arrêt de moins de 10 cm sont tolérés, les autres couteaux non professionnels interdits) ; machettes ; alcool et drogues illicites ; matériel pornographique ou sexuellement explicite ; animaux.",
+  "e": "Des tests d'alcool et de drogue peuvent être réalisés ; les refuser entraîne une suspension immédiate. Plusieurs objets sont interdits sur le site (armes, alcool, drogues, matériel pornographique, animaux…).",
+  "r": "Communiquez clairement la politique de tests (et les conséquences d'un refus) et la liste des objets interdits à l'entrée du site. Traitez les tests positifs selon la grille des infractions lourdes."
+ },
+ {
+  "id": "13.1",
+  "chap": "Éthique",
+  "title": "Conflits d'intérêts et devoir de loyauté",
+  "text": "Chaque travailleur a un devoir de loyauté envers son employeur sur le Projet. Il ne doit pas exercer, directement ou indirectement, d'activité ni tenir de propos qui le placeraient en situation de conflit d'intérêts avec l'entreprise.",
+  "e": "Le salarié doit rester loyal : pas d'activité ni de comportement le mettant en conflit d'intérêts avec son employeur.",
+  "r": "Demandez la déclaration des situations potentielles de conflit d'intérêts (activités parallèles, liens avec des fournisseurs) et traitez-les au cas par cas."
+ },
+ {
+  "id": "13.2",
+  "chap": "Éthique",
+  "title": "Protection des actifs de l'entreprise",
+  "text": "Chaque travailleur veille à l'intégrité des actifs de son employeur : non seulement les équipements, meubles et immeubles, mais aussi les données informatiques, licences logicielles, idées, procédures et savoir-faire de l'entreprise, qui font tous l'objet d'une protection.",
+  "e": "Les biens à protéger ne sont pas que matériels : les données, logiciels et savoir-faire de l'entreprise le sont aussi.",
+  "r": "Sensibilisez à la protection des données et du matériel ; reliez les atteintes (vol, divulgation, falsification) à la grille des infractions graves/lourdes."
+ },
+ {
+  "id": "13.3",
+  "chap": "Éthique",
+  "title": "Relations avec Simfer, fournisseurs et autres (cadeaux)",
+  "text": "Les travailleurs s'interdisent de proposer ou d'octroyer à des tiers des actes de complaisance, faveurs ou avantages, pécuniaires ou autres. La promesse ou la remise de cadeaux ou de services gratuits est exclue, sauf s'il s'agit d'actes de courtoisie ou d'hospitalité usuels, ou de cadeaux symboliques ou minimes. Réciproquement, les travailleurs s'interdisent de recevoir ces mêmes cadeaux ou services.",
+  "e": "Pas de cadeaux ni de faveurs, donnés ou reçus, avec les partenaires — sauf courtoisie usuelle ou cadeau symbolique.",
+  "r": "Fixez un seuil clair pour les cadeaux « symboliques » et exigez la transparence (déclaration) au-delà, pour prévenir la corruption."
+ },
+ {
+  "id": "13.4",
+  "chap": "Éthique",
+  "title": "Modification des Règles de travail",
+  "text": "Pendant toute la durée du projet, il peut être nécessaire de modifier ou d'amender les règles de travail. Ces modifications sont communiquées à tous les employés par des bulletins d'information et lors des réunions de communication régulières.",
+  "e": "Les règles peuvent évoluer pendant le projet ; les changements sont communiqués officiellement à tous.",
+  "r": "Communiquez et faites émarger toute mise à jour des règles : une règle non communiquée est difficilement opposable au salarié."
+ }
+]

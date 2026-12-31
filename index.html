@@ -507,6 +507,18 @@ mark{background:var(--mark);color:var(--mark-ink);border-radius:3px;padding:0 2p
 .lead{font-size:calc(18px*var(--rfs,1))}
 .fart .fexp,.fart .frh{font-size:calc(13px*var(--rfs,1))}
 .fsummary p,.fart .ftext,.fart .ftext p{font-size:calc(1em*var(--rfs,1))}
+.srcpill.simfer{background:#e7edf6;color:#2f4b7c}
+.srcblock-h.simfer{color:#2f4b7c}
+.nav-btn.active.nav-simfer svg{color:var(--accent-ink)}
+.nav-btn.nav-simfer svg{color:#3a5a8c}
+.simgate{max-width:470px;margin:26px auto 40px;text-align:center}
+.simgate .lead{text-align:left}
+.simlock svg{width:42px;height:42px;color:#3a5a8c;opacity:.85}
+.simgaterow{display:flex;gap:8px;margin:14px 0 4px}
+.simgaterow input{flex:1;padding:12px 14px;border:1px solid var(--line-strong);border-radius:10px;font-family:var(--sans);font-size:15px;background:var(--surface);color:var(--ink)}
+.simerr{color:#c0392b;font-size:13px;min-height:18px;text-align:left}
+.simsearch{margin:12px 0 6px}
+.simsearch input{width:100%;padding:12px 14px;border:1px solid var(--line-strong);border-radius:10px;font-family:var(--sans);font-size:15px;box-sizing:border-box;background:var(--surface);color:var(--ink)}
 </style>
 <!-- Vercel Web Analytics (stats de consultation, sans cookies) -->
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
@@ -580,7 +592,7 @@ function logArt(uid){ HIST=HIST.filter(x=>x!==uid); HIST.unshift(uid); if(HIST.l
 /* Statistiques : événement « article consulté » (Vercel Web Analytics) */
 function vaEvent(name,data){ try{ if(window.va) window.va('event', data?{name:name,data:data}:{name:name}); }catch(e){} }
 function logQ(q){ q=(q||'').trim(); if(!q)return; QHIST=QHIST.filter(x=>x.toLowerCase()!==q.toLowerCase()); QHIST.unshift(q); if(QHIST.length>15)QHIST=QHIST.slice(0,15); lsSet('ctg-q',QHIST); }
-function artByUid(uid){ const i=(uid||'').indexOf(':'); if(i<0)return null; const s=uid.slice(0,i), id=uid.slice(i+1); return (s==='ccmc'?CONV:CODE).find(x=>x.id===id); }
+function artByUid(uid){ const i=(uid||'').indexOf(':'); if(i<0)return null; const s=uid.slice(0,i), id=uid.slice(i+1); if(s==='simfer')return SIMFER.find(x=>x.id===id); return (s==='ccmc'?CONV:CODE).find(x=>x.id===id); }
 
 const LIVRES = [
  {ln:0, name:"Titre préliminaire", desc:"Dispositions générales, principes fondamentaux"},
@@ -726,6 +738,14 @@ function buildNav(){
   qz.onclick=()=>{ showQuiz(); closeMobile(); };
   nav.appendChild(qz);
 
+  if(simferUnlocked()){
+    const sf=document.createElement('button');
+    sf.className='nav-btn nav-simfer'; sf.id='nav-simfer';
+    sf.innerHTML=`${iconLayers()}<span>Accord Cadre SimFer</span>`;
+    sf.onclick=()=>{ showSimfer(); closeMobile(); };
+    nav.appendChild(sf);
+  }
+
   const nt=document.createElement('button'); nt.type='button'; nt.id='navtog-code'; nt.className='navtitle navtog'; nt.setAttribute('aria-expanded','false'); nt.innerHTML=iconBook()+'<span class="navlabel">Code du travail</span>'+iconChevron(); nt.onclick=()=>toggleNavGroup('code'); nav.appendChild(nt); const grpCode=document.createElement('div'); grpCode.className='navgroup'; grpCode.id='grp-code'; nav.appendChild(grpCode);
   LIVRES.forEach(L=>{
     const arts = CODE.filter(a=>a.ln===L.ln);
@@ -756,6 +776,7 @@ function setActiveNav(key){
   else if(key==='faq') el=document.getElementById('nav-faq');
   else if(key==='fiches') el=document.getElementById('nav-fiches');
   else if(key==='quiz') el=document.getElementById('nav-quiz');
+  else if(key==='simfer') el=document.getElementById('nav-simfer');
   else if(typeof key==='string' && key.startsWith('ct')) el=document.querySelector('.conv-btn[data-ct="'+key.slice(2)+'"]');
   else el=document.querySelector('.livre-btn[data-ln="'+key+'"]');
   if(el){ el.classList.add('active');
@@ -803,6 +824,7 @@ function highlight(html, term){
 
 function crumb(a){
   const bits=[];
+  if(a.src==='simfer'){ return '<span class="srcpill simfer">Accord SimFer</span> '+esc(a.chap||''); }
   if(a.src==='ccmc'){
     bits.push('<span class="srcpill conv">Convention minière</span>');
     const cs=convShort(a.livre);
@@ -825,6 +847,7 @@ function crumb(a){
 function badgeText(a){
   if(a.id==='terminologie') return 'Terminologie';
   if(a.id==='preambule') return 'Préambule';
+  if(a.src==='simfer') return 'Section '+a.id;
   return 'Art. '+a.id;
 }
 
@@ -1060,20 +1083,21 @@ function backLabel(){
 /* ---------- Single article (focused) ---------- */
 function showArticle(uid){
   const a=artByUid(uid); if(!a){ showHome(); return; }
+  if(a.src==='simfer' && !simferUnlocked()){ showSimferGate(); return; }
   logArt(uid);
   vaEvent('Article consulté', { article: uid });
   history.replaceState(null,'','#a='+uid);
   setActiveNav(null);
-  const pill = a.src==='ccmc'?'<span class="srcpill conv">Convention</span>':'<span class="srcpill code">Code</span>';
+  const pill = a.src==='ccmc'?'<span class="srcpill conv">Convention</span>':a.src==='simfer'?'<span class="srcpill simfer">SimFer</span>':'<span class="srcpill code">Code</span>';
   const bar = `<div class="viewhead">`
     + (BACK.length?`<button class="backbtn" id="backprev">${iconArrow()} ${esc(backLabel())}</button>`:'')
     + `<button class="backbtn" id="backhome">${iconHome()} Accueil</button></div>`;
   results.innerHTML = bar
-    + `<div class="resmeta"><h2>${pill}${esc(badgeText(a))}</h2><button class="ctxlink" id="ctxlink">Voir dans son ${a.src==='ccmc'?'titre':'livre'} ›</button></div>`
+    + `<div class="resmeta"><h2>${pill}${esc(badgeText(a))}</h2>${a.src==='simfer'?'<button class="ctxlink" id="ctxlink">Voir dans l\'Accord SimFer ›</button>':('<button class="ctxlink" id="ctxlink">Voir dans son '+(a.src==='ccmc'?'titre':'livre')+' ›</button>')}</div>`
     + articleCard(a);
   const bp=document.getElementById('backprev'); if(bp) bp.onclick=goBack;
   const bh=document.getElementById('backhome'); if(bh) bh.onclick=()=>{ BACK=[]; qEl.value=''; showHome(); };
-  const cl=document.getElementById('ctxlink'); if(cl) cl.onclick=()=>gotoArticle(uid);
+  const cl=document.getElementById('ctxlink'); if(cl) cl.onclick=()=> (a.src==='simfer'? showSimfer() : gotoArticle(uid));
   window.scrollTo(0,0);
 }
 
@@ -2178,6 +2202,63 @@ document.getElementById('clear').onclick=()=>{qEl.value='';qEl.focus();doSearch(
 document.querySelector('.brand').style.cursor='pointer';
 document.querySelector('.brand').onclick=()=>{qEl.value='';showHome();};
 
+/* ===== Accord Cadre SimFer — onglet indépendant, accès par code ===== */
+let SIMFER=[], SUID=new Set();
+const SIMFER_CODE='simfer';
+function simferUnlocked(){ try{ return localStorage.getItem('ctg-simfer')==='1'; }catch(e){ return false; } }
+function simById(id){ return SIMFER.find(s=>s.id===id); }
+function showSimferGate(){
+  location.hash='simfer'; setActiveNav('simfer');
+  results.innerHTML = backBar()
+    + `<div class="resmeta"><h2>Accord Cadre SimFer</h2></div>`
+    + `<div class="simgate">`
+    + `<div class="simlock">${iconLayers()}</div>`
+    + `<p class="lead">Cet espace réunit l'Accord-Cadre, les Règles de travail et le Code de conduite du projet Simandou (Blocs 3 &amp; 4). Il est réservé aux personnes du projet.</p>`
+    + `<p>Entrez le code d'accès pour l'ouvrir :</p>`
+    + `<div class="simgaterow"><input type="password" id="simcode" placeholder="Code d'accès" autocomplete="off"><button class="qzvalid" id="simopen" type="button">Ouvrir</button></div>`
+    + `<div class="simerr" id="simerr"></div>`
+    + `</div>`;
+  wireBack();
+  const inp=document.getElementById('simcode'), btn=document.getElementById('simopen'), err=document.getElementById('simerr');
+  const tryOpen=()=>{
+    const v=(inp.value||'').trim().toLowerCase();
+    if(v===SIMFER_CODE){ try{ localStorage.setItem('ctg-simfer','1'); }catch(e){} buildNav(); showSimfer(); }
+    else { err.textContent='Code incorrect. Réessayez.'; inp.value=''; inp.focus(); }
+  };
+  if(btn) btn.onclick=tryOpen;
+  if(inp){ inp.addEventListener('keydown',e=>{ if(e.key==='Enter') tryOpen(); }); inp.focus(); }
+  window.scrollTo(0,0);
+}
+function showSimfer(q){
+  if(!simferUnlocked()){ showSimferGate(); return; }
+  location.hash='simfer'; setActiveNav('simfer');
+  const raw=(q||'').trim();
+  let list=SIMFER.slice();
+  if(raw){
+    const num=raw.match(/^(\d+(?:\.\d+)?)$/);
+    if(num){ list=SIMFER.filter(s=>s.id===num[1]||s.id.startsWith(num[1]+'.')); }
+    else { const qn=norm(raw); list=SIMFER.filter(s=>norm(s.id+' '+s.chap+' '+s.title+' '+s.text+' '+(s.e||'')+' '+(s.r||'')).includes(qn)); }
+  }
+  let html=backBar()
+    +`<div class="resmeta"><h2>Accord Cadre SimFer</h2><span class="count">${SIMFER.length} sections</span></div>`
+    +`<p class="lexintro">Convention appliquée au projet Simandou (Blocs 3 &amp; 4) : Accord-Cadre, Règles de travail et Code de conduite réunis. Recherchez par numéro (ex. 3.3) ou par mot-clé, puis appuyez sur Entrée.</p>`
+    +`<div class="simsearch"><input type="search" id="simq" placeholder="Rechercher dans l'Accord SimFer…" value="${esc(raw)}"></div>`;
+  if(!list.length){ html+=`<div class="lexnone">Aucune section ne correspond à « ${esc(raw)} ». <button class="pl" id="simclear">Tout afficher</button></div>`; }
+  else {
+    const chaps=[]; list.forEach(s=>{ if(chaps.indexOf(s.chap)<0) chaps.push(s.chap); });
+    chaps.forEach(c=>{
+      const arts=list.filter(s=>s.chap===c);
+      html+=`<div class="srcblock-h simfer" id="simchap-${cssid(c)}">${iconLayers()} ${esc(c)} <span class="c">${arts.length}</span></div>`;
+      html+=arts.map(a=>articleCard(a)).join('');
+    });
+  }
+  results.innerHTML=html; wireBack();
+  const sq=document.getElementById('simq');
+  if(sq){ sq.addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); showSimfer(sq.value); } }); }
+  const sc=document.getElementById('simclear'); if(sc) sc.onclick=()=>showSimfer('');
+  window.scrollTo(0,0);
+}
+
 function route(){
   const h=decodeURIComponent(location.hash.replace(/^#/,''));
   if(h.startsWith('q=')){ qEl.value=h.slice(2); doSearch(); }
@@ -2195,6 +2276,7 @@ function route(){
   else if(h.startsWith('fiche=')){ showFiche(h.slice(6)); }
   else if(h==='fiches'){ showFiches(); }
   else if(h==='quiz'){ if(QZ&&QZ.graded){ gradeQuiz(); } else if(QZ&&QZ.items){ renderQuizQuestions(); } else { showQuiz(); } }
+  else if(h==='simfer'){ showSimfer(); }
   else if(h.startsWith('a=')){ showArticle(h.slice(2)); }
   else if(h.startsWith('art-')){ showHome(); }
   else showHome();
@@ -2212,11 +2294,13 @@ Promise.all([
   fetch('themes.json').then(r=>r.json()),
   fetch('convention.json').then(r=>r.json()),
   fetch('convention_explanations.json').then(r=>r.json()),
-  fetch('lexique.json').then(r=>r.json())
-]).then(([arts,exp,themes,conv,cexp,lex])=>{
+  fetch('lexique.json').then(r=>r.json()),
+  fetch('simfer.json').then(r=>r.json()).catch(function(){return [];})
+]).then(([arts,exp,themes,conv,cexp,lex,sim])=>{
   arts.forEach(a=>{const e=exp[a.id]||{}; a.e=e.e||''; a.r=e.r||''; a.src='code';});
   conv.forEach(a=>{const e=cexp[a.id]||{}; a.e=e.e||''; a.r=e.r||''; a.src='ccmc';});
   CODE=arts; CONV=conv; THEMES=themes; GLOSS=lex;
+  SIMFER=(sim||[]); SIMFER.forEach(function(x){ x.src='simfer'; }); SUID=new Set(SIMFER.map(function(x){return 'simfer:'+x.id;}));
   A=CODE.concat(CONV);
   UIDS=new Set(A.map(a=>a.src+':'+a.id));
   buildConvTitres(); buildGloss();
