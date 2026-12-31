@@ -528,6 +528,7 @@ mark{background:var(--mark);color:var(--mark-ink);border-radius:3px;padding:0 2p
 .simwa{background:#25d366;color:#fff}
 .simmail{background:var(--surface-2);color:var(--ink);border:1px solid var(--line-strong)}
 .simsep{text-align:left;font-size:13px;color:var(--ink-soft);margin:16px 0 8px;font-weight:600;border-top:1px solid var(--line);padding-top:14px}
+.nav-btn .simlockmini{width:13px;height:13px;margin-left:auto;opacity:.55;flex:none}
 </style>
 <!-- Vercel Web Analytics (stats de consultation, sans cookies) -->
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
@@ -747,13 +748,11 @@ function buildNav(){
   qz.onclick=()=>{ showQuiz(); closeMobile(); };
   nav.appendChild(qz);
 
-  if(simferUnlocked()){
-    const sf=document.createElement('button');
-    sf.className='nav-btn nav-simfer'; sf.id='nav-simfer';
-    sf.innerHTML=`${iconLayers()}<span>Accord Cadre SimFer</span>`;
-    sf.onclick=()=>{ showSimfer(); closeMobile(); };
-    nav.appendChild(sf);
-  }
+  const sf=document.createElement('button');
+  sf.className='nav-btn nav-simfer'; sf.id='nav-simfer';
+  sf.innerHTML=`${iconLayers()}<span>Accord Cadre SimFer</span>${iconLock()}`;
+  sf.onclick=()=>{ showSimfer(); closeMobile(); };
+  nav.appendChild(sf);
 
   const nt=document.createElement('button'); nt.type='button'; nt.id='navtog-code'; nt.className='navtitle navtog'; nt.setAttribute('aria-expanded','false'); nt.innerHTML=iconBook()+'<span class="navlabel">Code du travail</span>'+iconChevron(); nt.onclick=()=>toggleNavGroup('code'); nav.appendChild(nt); const grpCode=document.createElement('div'); grpCode.className='navgroup'; grpCode.id='grp-code'; nav.appendChild(grpCode);
   LIVRES.forEach(L=>{
@@ -882,6 +881,7 @@ function articleCard(a, term){
 function iconBook(){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2z"/><path d="M8 3v18"/></svg>';}
 function iconBriefcase(){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>';}
 function iconLayers(){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>';}
+function iconLock(){return '<svg class="simlockmini" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';}
 function iconHome(){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9 21v-6h6v6"/></svg>';}
 function iconArrow(){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>';}
 function iconChevron(){return '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>';}
@@ -2214,7 +2214,8 @@ document.querySelector('.brand').onclick=()=>{qEl.value='';showHome();};
 /* ===== Accord Cadre SimFer — onglet indépendant, accès par code ===== */
 let SIMFER=[], SUID=new Set();
 const SIMFER_CODE='SimFer@2027';
-function simferUnlocked(){ try{ return localStorage.getItem('ctg-simfer')==='1'; }catch(e){ return false; } }
+let SIMFER_OK=false;
+function simferUnlocked(){ return SIMFER_OK; }
 function simById(id){ return SIMFER.find(s=>s.id===id); }
 function showSimferGate(){
   location.hash='simfer'; setActiveNav('simfer');
@@ -2234,7 +2235,7 @@ function showSimferGate(){
   const inp=document.getElementById('simcode'), btn=document.getElementById('simopen'), err=document.getElementById('simerr');
   const tryOpen=()=>{
     const v=(inp.value||'').trim();
-    if(v===SIMFER_CODE){ try{ localStorage.setItem('ctg-simfer','1'); }catch(e){} buildNav(); showSimfer(); }
+    if(v===SIMFER_CODE){ SIMFER_OK=true; showSimfer(); }
     else { err.textContent='Code incorrect. Réessayez.'; inp.value=''; inp.focus(); }
   };
   if(btn) btn.onclick=tryOpen;
