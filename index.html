@@ -2204,7 +2204,7 @@ document.querySelector('.brand').onclick=()=>{qEl.value='';showHome();};
 
 /* ===== Accord Cadre SimFer — onglet indépendant, accès par code ===== */
 let SIMFER=[], SUID=new Set();
-const SIMFER_CODE='simfer';
+const SIMFER_CODE='SimFer@2027';
 function simferUnlocked(){ try{ return localStorage.getItem('ctg-simfer')==='1'; }catch(e){ return false; } }
 function simById(id){ return SIMFER.find(s=>s.id===id); }
 function showSimferGate(){
@@ -2221,7 +2221,7 @@ function showSimferGate(){
   wireBack();
   const inp=document.getElementById('simcode'), btn=document.getElementById('simopen'), err=document.getElementById('simerr');
   const tryOpen=()=>{
-    const v=(inp.value||'').trim().toLowerCase();
+    const v=(inp.value||'').trim();
     if(v===SIMFER_CODE){ try{ localStorage.setItem('ctg-simfer','1'); }catch(e){} buildNav(); showSimfer(); }
     else { err.textContent='Code incorrect. Réessayez.'; inp.value=''; inp.focus(); }
   };
