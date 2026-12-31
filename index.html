@@ -529,6 +529,10 @@ mark{background:var(--mark);color:var(--mark-ink);border-radius:3px;padding:0 2p
 .simmail{background:var(--surface-2);color:var(--ink);border:1px solid var(--line-strong)}
 .simsep{text-align:left;font-size:13px;color:var(--ink-soft);margin:16px 0 8px;font-weight:600;border-top:1px solid var(--line);padding-top:14px}
 .nav-btn .simlockmini{width:13px;height:13px;margin-left:auto;opacity:.55;flex:none}
+.simtools{margin:8px 0 2px}
+.simquizbtn{display:inline-flex;align-items:center;gap:8px;background:var(--accent-tint);color:var(--accent-ink);border:1px solid var(--accent);border-radius:10px;padding:10px 15px;font-family:var(--sans);font-size:14px;font-weight:700;cursor:pointer}
+.simquizbtn svg{width:17px;height:17px;flex:none}
+.simquizbtn:hover{filter:brightness(.97)}
 </style>
 <!-- Vercel Web Analytics (stats de consultation, sans cookies) -->
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
@@ -1086,6 +1090,8 @@ function backLabel(){
   if(h.startsWith('faq')) return 'Retour aux questions';
   if(h.startsWith('fiche')) return 'Retour à la fiche';
   if(h==='quiz') return 'Retour au quiz';
+  if(h==='simquiz') return 'Retour au quiz';
+  if(h==='simfer') return 'Retour à l\'Accord SimFer';
   return 'Retour';
 }
 
@@ -2257,7 +2263,8 @@ function showSimfer(q){
   let html=backBar()
     +`<div class="resmeta"><h2>Accord Cadre SimFer</h2><span class="count">${SIMFER.length} sections</span></div>`
     +`<p class="lexintro">Convention appliquée au projet Simandou (Blocs 3 &amp; 4) : Accord-Cadre, Règles de travail et Code de conduite réunis. Recherchez par numéro (ex. 3.3) ou par mot-clé, puis appuyez sur Entrée.</p>`
-    +`<div class="simsearch"><input type="search" id="simq" placeholder="Rechercher dans l'Accord SimFer…" value="${esc(raw)}"></div>`;
+    +`<div class="simsearch"><input type="search" id="simq" placeholder="Rechercher dans l'Accord SimFer…" value="${esc(raw)}"></div>`
+    +`<div class="simtools"><button class="simquizbtn" id="simquizbtn" type="button">${iconQuiz()} Lancer le quiz SimFer</button></div>`;
   if(!list.length){ html+=`<div class="lexnone">Aucune section ne correspond à « ${esc(raw)} ». <button class="pl" id="simclear">Tout afficher</button></div>`; }
   else {
     const chaps=[]; list.forEach(s=>{ if(chaps.indexOf(s.chap)<0) chaps.push(s.chap); });
@@ -2271,6 +2278,144 @@ function showSimfer(q){
   const sq=document.getElementById('simq');
   if(sq){ sq.addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); showSimfer(sq.value); } }); }
   const sc=document.getElementById('simclear'); if(sc) sc.onclick=()=>showSimfer('');
+  const sqb=document.getElementById('simquizbtn'); if(sqb) sqb.onclick=()=>showSimQuiz();
+  window.scrollTo(0,0);
+}
+
+const SIMQUIZ=[
+ {t:'vf',q:'L\'Accord-Cadre SimFer s\'applique à la construction des Blocs 3 et 4 de Simandou.',a:true,exp:'Vrai : c\'est son champ d\'application (section 1.1).',ref:'1.1'},
+ {t:'vf',q:'Les sous-traitants d\'un Contractant sont aussi soumis à l\'Accord-Cadre.',a:true,exp:'Vrai : l\'Accord s\'applique automatiquement aux sous-traitants (sections 1.1 et 6.3).',ref:'1.1'},
+ {t:'vf',q:'Le personnel expatrié et le personnel de Simfer SA sont couverts par l\'Accord-Cadre.',a:false,exp:'Faux : ils en sont expressément exclus (section 1.2).',ref:'1.2'},
+ {t:'qcm',q:'Un employé « Local » est celui qui vit à moins de :',opts:['50 km','80 km','100 km'],c:1,exp:'Moins de 80 km de la concession du site (section 1.3).',ref:'1.3'},
+ {t:'qcm',q:'Un employé « DIDO » (Drive In – Drive Out) vit à :',opts:['moins de 80 km','plus de 80 km','Conakry uniquement'],c:1,exp:'Plus de 80 km de la concession, avec transport routier (section 1.3).',ref:'1.3'},
+ {t:'qcm',q:'Un employé « FIFO » rejoint le Projet :',opts:['en bus depuis Beyla','par un vol Conakry–Beyla','à pied'],c:1,exp:'« Fly In – Fly Out » : vol au départ de Conakry vers Beyla (section 1.3).',ref:'1.3'},
+ {t:'qcm',q:'Selon les définitions, l\'équipe de nuit travaille entre :',opts:['18h et 4h','20h et 6h','22h et 5h'],c:1,exp:'Entre 20h00 et 06h00 (section 1.3).',ref:'1.3'},
+ {t:'vf',q:'Les Contractants doivent donner la priorité à l\'emploi des Guinéens.',a:true,exp:'Vrai (section 2.1).',ref:'2.1'},
+ {t:'vf',q:'Pour les postes non-qualifiés, on peut recruter n\'importe où, même hors des communautés locales.',a:false,exp:'Faux : exigence absolue d\'embaucher des membres des communautés locales impactées (section 2.1).',ref:'2.1'},
+ {t:'vf',q:'Avant l\'embauche, le candidat doit passer un examen médical d\'aptitude.',a:true,exp:'Vrai, puis un examen au moins une fois par an (section 2.2).',ref:'2.2'},
+ {t:'vf',q:'Le Contractant doit fournir un contrat de travail écrit et affilier l\'employé à la CNSS.',a:true,exp:'Vrai, avec preuve fournie à Simfer (section 2.2).',ref:'2.2'},
+ {t:'vf',q:'Un candidat exclu après une enquête de moralité peut travailler pour un autre Contractant du Projet.',a:false,exp:'Faux : il ne pourra plus travailler sur l\'ensemble du Projet (section 2.2).',ref:'2.2'},
+ {t:'vf',q:'Un Contractant peut librement débaucher les employés d\'un autre Contractant du Projet.',a:false,exp:'Faux : le débauchage est interdit (section 2.3).',ref:'2.3'},
+ {t:'qcm',q:'Après une démission, un délai doit s\'écouler avant d\'être embauché par un autre Contractant :',opts:['2 semaines','6 semaines','3 mois'],c:1,exp:'Six semaines entre la rupture effective et la nouvelle demande (section 2.3).',ref:'2.3'},
+ {t:'vf',q:'Le programme de formation inclut aussi l\'alphabétisation pour comprendre les normes de sécurité.',a:true,exp:'Vrai (section 2.4).',ref:'2.4'},
+ {t:'vf',q:'Un bulletin de paie détaillé doit être remis à chaque employé.',a:true,exp:'Vrai (section 2.5).',ref:'2.5'},
+ {t:'qcm',q:'L\'indemnité de cherté de vie est versée :',opts:['aux cadres seulement','à tous les employés','aux FIFO uniquement'],c:1,exp:'À tous les employés (section 2.6).',ref:'2.6'},
+ {t:'qcm',q:'L\'indemnité de transport est réservée :',opts:['à tous','aux Locaux et DIDO non transportés','aux expatriés'],c:1,exp:'Aux Locaux et DIDO, et seulement s\'ils n\'ont pas pu utiliser le transport de l\'employeur (section 2.6).',ref:'2.6'},
+ {t:'qcm',q:'Les salaires sont payés chaque mois au plus tard :',opts:['le dernier jour du mois','le 5e jour du mois suivant','le 10 du mois'],c:1,exp:'Au plus tard le 5e jour du mois suivant, par virement (section 2.7).',ref:'2.7'},
+ {t:'vf',q:'Un retard de paiement des salaires est considéré comme une faute du Contractant.',a:true,exp:'Vrai, sans justification recevable (section 2.7).',ref:'2.7'},
+ {t:'qcm',q:'La durée normale de travail est de :',opts:['35h/semaine','40h/semaine','48h/semaine'],c:1,exp:'8 heures par jour et 40 heures par semaine (section 3.1).',ref:'3.1'},
+ {t:'qcm',q:'La durée d\'équivalence des gardiens est de :',opts:['48h','52h','55h'],c:2,exp:'55 heures (section 3.1).',ref:'3.1'},
+ {t:'qcm',q:'Les heures supplémentaires sans autorisation de l\'Inspection sont limitées à :',opts:['50/an','100/an','150/an'],c:1,exp:'100 heures par an (section 3.1).',ref:'3.1'},
+ {t:'qcm',q:'La pause-déjeuner (non payée) est de :',opts:['30 minutes','45 minutes','60 minutes'],c:2,exp:'60 minutes, à prendre dans les 5 premières heures du quart (section 3.2).',ref:'3.2'},
+ {t:'qcm',q:'Pour une journée de travail de 10 heures, une deuxième pause est accordée de :',opts:['15 min','30 min','1 heure'],c:1,exp:'30 minutes supplémentaires (section 3.2).',ref:'3.2'},
+ {t:'qcm',q:'Les heures entre 41 et 44 heures par semaine sont payées :',opts:['1,15 fois','1,30 fois','1,60 fois'],c:1,exp:'1,30 fois le salaire horaire (section 3.3).',ref:'3.3'},
+ {t:'qcm',q:'Au-delà de 44 heures par semaine, les heures sont payées :',opts:['1,30 fois','1,60 fois','2 fois'],c:1,exp:'1,60 fois le salaire horaire (section 3.3).',ref:'3.3'},
+ {t:'qcm',q:'Le travail de nuit (20h–6h) est majoré de :',opts:['10 %','20 %','30 %'],c:1,exp:'20 %, soit 120 % du salaire horaire (section 3.4).',ref:'3.4'},
+ {t:'vf',q:'Lors d\'un poste continu prolongé de 2 heures ou plus, un casse-croûte (ou une prime) est dû.',a:true,exp:'Vrai : en-cas et rafraîchissement, ou prime d\'une demi-heure de taux horaire (section 3.5).',ref:'3.5'},
+ {t:'qcm',q:'Le droit de prendre son congé s\'ouvre, sur le Projet, après :',opts:['1 mois','6 mois de service','1 an'],c:1,exp:'Acquis après 1 mois mais pris après 6 mois de service (section 4.1).',ref:'4.1'},
+ {t:'qcm',q:'Chaque mois de service effectif donne droit à :',opts:['1,5 jour','2 jours','2,5 jours de congé'],c:2,exp:'2,5 jours, soit 5 semaines par an (section 4.1).',ref:'4.1'},
+ {t:'qcm',q:'Une demande de congé non planifiée doit parvenir à l\'employeur au moins :',opts:['2 jours avant','7 jours avant','1 mois avant'],c:1,exp:'Au moins 7 jours avant le départ, sauf force majeure (section 4.2).',ref:'4.2'},
+ {t:'qcm',q:'Le congé spécial (événements familiaux) est de :',opts:['5 jours/an','11 jours/an','15 jours/an'],c:1,exp:'11 jours par an, non déductibles des autres congés (section 4.3).',ref:'4.3'},
+ {t:'qcm',q:'Pour la naissance d\'un enfant, le congé spécial est de :',opts:['1 jour','4 jours','1 semaine'],c:1,exp:'4 jours (section 4.3).',ref:'4.3'},
+ {t:'qcm',q:'Une demande de congé sans solde doit être adressée au moins :',opts:['24 heures avant','3 jours avant','1 semaine avant'],c:0,exp:'Au plus tard 24 heures avant le départ ; cette absence n\'est pas rémunérée (section 4.4).',ref:'4.4'},
+ {t:'vf',q:'Le Projet observe les jours fériés officiels de Guinée.',a:true,exp:'Vrai (section 4.5).',ref:'4.5'},
+ {t:'qcm',q:'En général, les employés locaux :',opts:['sont logés au camp','ne sont pas logés mais indemnisés','paient leur logement'],c:1,exp:'Pas d\'hébergement en général, mais une indemnité de logement (section 5.1).',ref:'5.1'},
+ {t:'vf',q:'Un employé logé peut aussi toucher la prime de logement.',a:false,exp:'Faux : en aucun cas un employé logé ne bénéficie d\'une prime de logement (section 5.1).',ref:'5.1'},
+ {t:'vf',q:'L\'hébergement du camp est prévu pour les couples.',a:false,exp:'Faux : l\'hébergement n\'est pas prévu pour les couples (section 5.1).',ref:'5.1'},
+ {t:'vf',q:'Les résidents hébergés reçoivent les trois repas par jour.',a:true,exp:'Vrai : petit déjeuner, déjeuner et dîner (section 5.2).',ref:'5.2'},
+ {t:'qcm',q:'Pour un employé FIFO, la journée de voyage aller (Conakry/Beyla) est :',opts:['non payée','payée 8 heures au taux de base','payée au double'],c:1,exp:'Payée 8 heures ; le retour n\'est pas payé (section 5.3).',ref:'5.3'},
+ {t:'qcm',q:'Le Comité de Coordination des Relations Sociales (CCRS) se réunit au moins :',opts:['une fois par mois','une fois par trimestre','une fois par an'],c:0,exp:'Au moins une fois par mois, sous la direction de Simfer (section 6.1).',ref:'6.1'},
+ {t:'qcm',q:'En cas d\'incident social ou de demande syndicale, le Contractant informe Simfer dans :',opts:['12 heures','24 heures','48 heures'],c:1,exp:'Dans les 24 heures, par écrit (section 6.2).',ref:'6.2'},
+ {t:'vf',q:'Le contractant principal est responsable des manquements de ses sous-traitants.',a:true,exp:'Vrai (section 6.3).',ref:'6.3'},
+ {t:'vf',q:'Le Code de conduite s\'applique au travail et aussi en dehors des heures de travail.',a:true,exp:'Vrai : comportement qui ne nuit pas à la réputation du Projet (section 7.1).',ref:'7.1'},
+ {t:'qcm',q:'Les infractions sont classées en :',opts:['2 niveaux','3 niveaux','5 niveaux'],c:1,exp:'Simples, graves et lourdes (section 7.2).',ref:'7.2'},
+ {t:'qcm',q:'Combien d\'infractions simples équivalent à une infraction grave ?',opts:['2','4','6'],c:1,exp:'Quatre infractions simples = une grave (section 7.3).',ref:'7.3'},
+ {t:'qcm',q:'Une sanction est prononcée au plus tôt :',opts:['le jour de l\'entretien','2 jours ouvrables après l\'entretien','1 semaine après'],c:1,exp:'Au plus tôt 2 jours ouvrables après l\'entretien (section 7.3).',ref:'7.3'},
+ {t:'vf',q:'La sanction écrite est adressée au salarié avec copie à l\'Inspection et à la délégation syndicale.',a:true,exp:'Vrai (section 7.3).',ref:'7.3'},
+ {t:'qcm',q:'La lettre de convocation à l\'entretien est remise au plus tard :',opts:['10 jours','30 jours après l\'infraction','3 mois'],c:1,exp:'Au plus tard 30 jours après l\'infraction et au moins 5 jours avant l\'entretien (section 7.4).',ref:'7.4'},
+ {t:'qcm',q:'Pendant une enquête pouvant mener au licenciement, la suspension sans solde ne dépasse pas :',opts:['5 jours','10 jours ouvrables','1 mois'],c:1,exp:'10 jours ouvrables maximum (section 7.4).',ref:'7.4'},
+ {t:'vf',q:'Un employé licencié pour motif personnel pourra retravailler ailleurs sur le Projet.',a:false,exp:'Faux : il ne sera plus éligible sur l\'ensemble du Projet (section 7.4).',ref:'7.4'},
+ {t:'qcm',q:'La procédure de résolution des griefs comporte :',opts:['2 étapes','4 étapes','6 étapes'],c:1,exp:'4 étapes : superviseur, DRH, Simfer, Inspection du Travail (section 8.1).',ref:'8.1'},
+ {t:'qcm',q:'À chaque étape de la procédure de grief, le délai de réponse est de :',opts:['24 heures','2 jours ouvrables','1 semaine'],c:1,exp:'2 jours ouvrables par étape (section 8.1).',ref:'8.1'},
+ {t:'vf',q:'Pendant la procédure de grief, l\'employé doit cesser le travail.',a:false,exp:'Faux : le travail doit se poursuivre normalement (section 8.1).',ref:'8.1'},
+ {t:'vf',q:'La grève doit rester un dernier recours, conforme au Code du travail.',a:true,exp:'Vrai (section 9.1).',ref:'9.1'},
+ {t:'vf',q:'Un employé qui choisit de travailler pendant une grève peut être intimidé par les grévistes.',a:false,exp:'Faux : toute intimidation est interdite et sanctionnable (section 9.2).',ref:'9.2'},
+ {t:'vf',q:'En cas de grève illégale persistante malgré les efforts du Contractant, les participants peuvent être remplacés.',a:true,exp:'Vrai, si le Contractant a agi avec diligence (section 9.3).',ref:'9.3'},
+ {t:'vf',q:'À la fin du contrat, l\'employé reçoit un certificat d\'emploi et doit rendre son badge et ses équipements.',a:true,exp:'Vrai (section 10.1).',ref:'10.1'},
+ {t:'qcm',q:'L\'indemnité de fin de contrat (CDD) est de :',opts:['2 %','5 %','10 % des salaires bruts'],c:1,exp:'5 % du total des salaires bruts perçus (section 10.2).',ref:'10.2'},
+ {t:'qcm',q:'Le « bonus de bonne conduite » équivaut à :',opts:['une semaine','un mois de salaire','deux mois'],c:1,exp:'Un mois de salaire (dernier salaire brut) — sauf cas d\'exclusion (section 10.2).',ref:'10.2'},
+ {t:'vf',q:'Le bonus de bonne conduite est versé même si le contrat a duré moins de 6 mois.',a:false,exp:'Faux : il n\'est pas versé si le contrat a duré 6 mois ou moins (section 10.2).',ref:'10.2'},
+ {t:'qcm',q:'L\'Accord-Cadre prend effet à compter de :',opts:['sa signature','son enregistrement au tribunal du travail','la fin du Projet'],c:1,exp:'À compter de l\'enregistrement au tribunal du travail (section 11.1).',ref:'11.1'},
+ {t:'qcm',q:'Un litige sur l\'Accord-Cadre est d\'abord soumis :',opts:['au tribunal','à l\'inspection du travail','à Simfer'],c:1,exp:'À l\'inspection du travail ; en cas d\'échec, au Tribunal du Travail (section 11.2).',ref:'11.2'},
+ {t:'vf',q:'Les EPI (équipements de protection) sont fournis par l\'employeur et obligatoires sur le site.',a:true,exp:'Vrai, sauf à l\'intérieur des bureaux (section 12.3).',ref:'12.3'},
+ {t:'qcm',q:'En cas de perte du badge, l\'employé paie, pour en obtenir un nouveau :',opts:['gratuit','50 000 GNF','100 000 GNF'],c:1,exp:'50 000 GNF, avec un certificat de perte de la police (section 12.4).',ref:'12.4'},
+ {t:'vf',q:'Refuser la fouille de son sac ou de son véhicule entraîne le retrait du badge et la rétention à la barrière.',a:true,exp:'Vrai (section 12.5).',ref:'12.5'},
+ {t:'vf',q:'On peut conduire un véhicule sur le site sans formation particulière.',a:false,exp:'Faux : il faut avoir réussi le test de « Conduite Défensive » (section 12.6).',ref:'12.6'},
+ {t:'vf',q:'L\'usage du téléphone personnel est interdit en travaillant, en marchant ou en conduisant.',a:true,exp:'Vrai (section 12.7).',ref:'12.7'},
+ {t:'qcm',q:'L\'âge minimum pour être présent sur les sites du Projet est de :',opts:['16 ans','18 ans','21 ans'],c:1,exp:'Les moins de 18 ans ne sont pas autorisés sur les sites (section 12.8).',ref:'12.8'},
+ {t:'vf',q:'Le refus d\'un test d\'alcool ou de drogue entraîne la suspension immédiate du contrat.',a:true,exp:'Vrai, avec interdiction d\'accès et sanctions possibles (section 12.9).',ref:'12.9'},
+ {t:'vf',q:'Chaque travailleur a un devoir de loyauté et doit éviter les conflits d\'intérêts.',a:true,exp:'Vrai (section 13.1).',ref:'13.1'},
+ {t:'vf',q:'Les données informatiques et le savoir-faire de l\'entreprise font partie des actifs à protéger.',a:true,exp:'Vrai (section 13.2).',ref:'13.2'},
+ {t:'vf',q:'Il est permis d\'offrir ou de recevoir des cadeaux de valeur avec les partenaires du Projet.',a:false,exp:'Faux : interdit, sauf courtoisie usuelle ou cadeau symbolique (section 13.3).',ref:'13.3'}
+];
+/* ===== Quiz de l'Accord Cadre SimFer (dans l'onglet, réservé) ===== */
+let SIMQZ=null, SIMQZPOOL=null, SIMQZPOS=0;
+function simQuizOpts(it){ return it.t==='vf' ? ['Vrai','Faux'] : it.opts; }
+function simQuizCorrect(it){ return it.t==='vf' ? (it.a?0:1) : it.c; }
+function reshuffleSimPool(){ SIMQZPOOL=SIMQUIZ.map(function(_,i){return i;}); for(let i=SIMQZPOOL.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); const t=SIMQZPOOL[i];SIMQZPOOL[i]=SIMQZPOOL[j];SIMQZPOOL[j]=t; } SIMQZPOS=0; }
+function pickSimQuiz(n){ if(!SIMQZPOOL||SIMQZPOS+n>SIMQZPOOL.length) reshuffleSimPool(); const sl=SIMQZPOOL.slice(SIMQZPOS,SIMQZPOS+n); SIMQZPOS+=n; return sl.map(function(i){return SIMQUIZ[i];}); }
+function simQuizBar(){ return `<div class="viewhead"><button class="backbtn" id="simqback">${iconArrow()} Accord Cadre SimFer</button></div>`; }
+function showSimQuiz(){
+  if(!simferUnlocked()){ showSimferGate(); return; }
+  SIMQZ={ items:pickSimQuiz(10), answers:[], graded:false };
+  renderSimQuizQ();
+}
+function renderSimQuizQ(){
+  if(!simferUnlocked()){ showSimferGate(); return; }
+  if(!SIMQZ){ showSimQuiz(); return; }
+  location.hash='simquiz'; setActiveNav('simfer');
+  let html=simQuizBar()
+    +`<div class="resmeta"><h2>Quiz — Accord SimFer</h2><span class="count">10 questions</span></div>`
+    +`<p class="lexintro">Teste tes connaissances sur l'Accord Cadre SimFer (projet Simandou). Réponds aux 10 questions, puis valide pour voir ton score et les explications.</p>`;
+  SIMQZ.items.forEach((it,qi)=>{
+    html+=`<div class="qzq"><div class="qzn">Question ${qi+1}</div><div class="qzt">${esc(it.q)}</div><div class="qzopts">`
+      + simQuizOpts(it).map((o,oi)=>`<button class="qzopt" type="button" data-qi="${qi}" data-oi="${oi}">${esc(o)}</button>`).join('')
+      + `</div></div>`;
+  });
+  html+=`<button class="qzvalid" id="simqvalid" type="button">Valider mes réponses</button>`;
+  results.innerHTML=html;
+  const bk=document.getElementById('simqback'); if(bk) bk.onclick=()=>showSimfer();
+  results.querySelectorAll('.qzopt').forEach(b=>b.onclick=()=>{
+    const qi=+b.dataset.qi; SIMQZ.answers[qi]=+b.dataset.oi;
+    b.parentNode.querySelectorAll('.qzopt').forEach(x=>x.classList.remove('sel'));
+    b.classList.add('sel');
+  });
+  document.getElementById('simqvalid').onclick=gradeSimQuiz;
+  window.scrollTo(0,0);
+}
+function gradeSimQuiz(){
+  if(!SIMQZ){ showSimQuiz(); return; }
+  SIMQZ.graded=true;
+  let score=0;
+  SIMQZ.items.forEach((it,qi)=>{ if(SIMQZ.answers[qi]===simQuizCorrect(it)) score++; });
+  const n=SIMQZ.items.length;
+  const msg = score>=8?'Excellent ! 🎉' : score>=5?'Bien joué 👍' : 'Continue, tu progresses !';
+  let html=simQuizBar()
+    +`<div class="resmeta"><h2>Résultat</h2></div>`
+    +`<div class="qzscore"><div class="qzsc-n">${score}/${n}</div><div class="qzsc-m">${msg}</div></div>`;
+  SIMQZ.items.forEach((it,qi)=>{
+    const opts=simQuizOpts(it), ci=simQuizCorrect(it), ua=SIMQZ.answers[qi], good=(ua===ci);
+    html+=`<div class="qzr ${good?'ok':'ko'}" id="simqr-${qi}"><div class="qzt">${esc(it.q)}</div>`
+      +`<div class="qzans">Ta réponse : <b>${ua==null?'— (non répondue)':esc(opts[ua])}</b> ${good?'✅':'❌'}</div>`
+      +(good?'':`<div class="qzans qzgood">Bonne réponse : <b>${esc(opts[ci])}</b></div>`)
+      +`<div class="qzexp">${esc(it.exp)}</div>`
+      +(it.ref?`<button class="xref" type="button" data-open="simfer:${esc(it.ref)}">Voir la section →</button>`:'')
+      +`</div>`;
+  });
+  html+=`<button class="qzvalid" id="simqreplay" type="button">Rejouer (nouvelles questions)</button>`;
+  results.innerHTML=html;
+  const bk=document.getElementById('simqback'); if(bk) bk.onclick=()=>showSimfer();
+  document.getElementById('simqreplay').onclick=showSimQuiz;
   window.scrollTo(0,0);
 }
 
@@ -2292,6 +2437,7 @@ function route(){
   else if(h==='fiches'){ showFiches(); }
   else if(h==='quiz'){ if(QZ&&QZ.graded){ gradeQuiz(); } else if(QZ&&QZ.items){ renderQuizQuestions(); } else { showQuiz(); } }
   else if(h==='simfer'){ showSimfer(); }
+  else if(h==='simquiz'){ if(!simferUnlocked()){ showSimferGate(); } else if(SIMQZ&&SIMQZ.graded){ gradeSimQuiz(); } else if(SIMQZ&&SIMQZ.items){ renderSimQuizQ(); } else { showSimQuiz(); } }
   else if(h.startsWith('a=')){ showArticle(h.slice(2)); }
   else if(h.startsWith('art-')){ showHome(); }
   else showHome();
